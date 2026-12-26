@@ -1,0 +1,57 @@
+<section class="slide" data-ch="04 工具与外围" data-title="仓库里 12 条好抄的工程做法（按半天 / 三天 / 一周分）">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 代码分布</span><span class="arr">→</span>
+      <span class="step">02 主循环与容错</span><span class="arr">→</span>
+      <span class="step">03 会话与上下文</span><span class="arr">→</span>
+      <span class="step on amber">04 工具与外围</span>
+    </div>
+    <h1 class="s-title">仓库里 12 条好抄的工程做法（按<span class="hl-e">半天</span> / <span class="hl-a">三天</span> / <span class="hl-r">一周</span>分）</h1>
+  </div>
+
+  <div class="s-body">
+    <div class="cards c3" style="flex:1">
+      <div class="card emerald">
+        <div class="card-head"><span class="card-dot emerald"></span><h3>半天搞定 · 7 条</h3></div>
+        <ul>
+          <li><b>①</b> <code>79行</code>空环境跑单测</li>
+          <li><b>②</b> 真模型测试没 Key 自动跳过</li>
+          <li><b>③</b> Bug 单测按 Issue 号命名（<code>44个</code>）</li>
+          <li><b>④</b> 检查串单命令四处共用（禁 AI <code>tail</code>）</li>
+          <li><b>⑤</b> pre-commit <b>拦 lockfile 防 AI 乱装包</b></li>
+          <li><b>⑥</b> CI <code>34处</code> Action 锁 SHA 给零权限</li>
+          <li><b>⑦</b> <code>78行</code>脚本锁所有包同版本号</li>
+        </ul>
+      </div>
+
+      <div class="card amber">
+        <div class="card-head"><span class="card-dot amber"></span><h3>1–3 天搞定 · 4 条</h3></div>
+        <ul>
+          <li><b>⑧</b> 假模型做成正式 Provider 替掉网络层</li>
+          <li><b>⑨</b> 默认禁装包脚本（白名单仅 <code>2包</code>附原因）</li>
+          <li><b>⑩</b> 本地只推 tag，CI 草稿全绿再幂等发包</li>
+          <li><b>⑪</b> <code>162行</code>协作文档禁 <code>git add -A</code> 等 <code>7条</code>冲突命令</li>
+        </ul>
+      </div>
+
+      <div class="card rose">
+        <div class="card-head"><span class="card-dot rose"></span><h3>1 周以上 · 1 条</h3></div>
+        <ul>
+          <li><b>⑫</b> 改 Prompt 跑基线与候选通过率差值</li>
+          <li>低分只看趋势，<b>CI 只拦崩溃与接口报错</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bridge">
+      <span class="b-tag">往下看</span>
+      <span>这 12 条全在模型之外 —— <b>最后收束今天看的四块，接上下一讲的 oh-my-pi。</b></span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src"><b>test.sh:40</b> · <b>.husky/pre-commit:6</b> · <b>ai/src/providers/faux.ts:501</b> · <b>AGENTS.md:47</b> · <b>evals/.../summary.ts:33</b> · <b>583f153</b> · <b>research/P10</b></span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

@@ -1,0 +1,67 @@
+<section class="slide" data-ch="03 Rust 同进程账单" data-title="同进程化代价：操作系统白送的 4 层隔离失效，靠 446 行手工补齐">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 规模与自举</span><span class="arr">→</span>
+      <span class="step">02 内核与容错</span><span class="arr">→</span>
+      <span class="step on amber">03 Rust 同进程账单</span><span class="arr">→</span>
+      <span class="step">04 规则、评测与取舍</span>
+    </div>
+    <h1 class="s-title">同进程化代价：OS 白送的 <span class="hl-r">4 层隔离失效</span>，靠 <code>446 行</code>手工补齐</h1>
+  </div>
+
+  <div class="s-body">
+    <div class="codebox" style="flex:none;border-color:rgba(251,146,60,.45)">
+      <span class="cm">// shell.rs:2598</span>  <span class="er">assert!(!Path::new("a/b/c").exists(), "mkdir leaked into process cwd");</span>
+    </div>
+
+    <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <table class="t">
+        <thead>
+          <tr>
+            <th style="width:18%">隔离层</th>
+            <th style="width:19%">OS 子进程自带</th>
+            <th style="width:25%">同进程直接后果</th>
+            <th style="width:38%">446 行 <code>pi-uutils-ctx</code> 补救</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k"><span class="tag orange">① 工作目录 cwd</span></td>
+            <td>独立 <code>cwd</code></td>
+            <td>并发串目录写错位置</td>
+            <td>全仓 <strong><code>0</code> <code>set_current_dir</code></strong>，全传 <code>ctx.cwd</code></td>
+          </tr>
+          <tr class="row-hl-rose">
+            <td class="k"><span class="tag rose">② 输出 fd 1/2</span></td>
+            <td><code>dup2</code> 隔离</td>
+            <td><strong>漏 1 字节就刷花 TUI</strong></td>
+            <td>线程虚拟流；<strong>无 <code>Ctx</code> 静默丢弃</strong>（<code>:256</code>）</td>
+          </tr>
+          <tr>
+            <td class="k"><span class="tag amber">③ SIGKILL 强杀</span></td>
+            <td>死锁强杀</td>
+            <td><strong>杀自己等于进程自杀</strong></td>
+            <td>原子取消标志 + <strong><code>200ms</code> 分片轮询</strong></td>
+          </tr>
+          <tr>
+            <td class="k"><span class="tag violet">④ panic 隔离</span></td>
+            <td>崩子进程无碍</td>
+            <td><code>uu-tail</code> 断管 <code>unwrap</code></td>
+            <td>外层 <code>catch_unwind</code> 转 <code>exit 1</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bridge">
+      <span class="b-tag">往下问</span>
+      <span>补齐隔离还不算完，上 Rust 一定比 TS 快吗？打包和编译付了多少代价？</span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src"><b>crates/pi-shell/src/shell.rs:2598 · crates/pi-uutils-ctx/src/lib.rs:28-44,256-258</b>（全仓最小却关键的 446 行隔离垫片）</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

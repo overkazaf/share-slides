@@ -1,0 +1,69 @@
+<section class="slide" data-ch="02 内核与容错" data-title="模型接入两处坑：同名模型 69% 价格不同，弃原生调工具代码涨 4.6 倍">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 规模与自举</span><span class="arr">→</span>
+      <span class="step on violet">02 内核与容错</span><span class="arr">→</span>
+      <span class="step">03 Rust 同进程账单</span><span class="arr">→</span>
+      <span class="step">04 规则、评测与取舍</span>
+    </div>
+    <h1 class="s-title">模型接入两处坑：同名模型 <span class="hl-r">69% 价格不同</span>，弃原生调工具涨 <span class="hl-a">4.6 倍</span></h1>
+  </div>
+
+  <div class="s-body">
+    <div class="cols">
+      <div class="focus-card amber" style="justify-content:space-between;padding:16px">
+        <div>
+          <div class="fc-num">63 家 / 4,106 条 (2.1MB)</div>
+          <div class="fc-title" style="margin-top:6px">坑 1 · 模型参数不能按名字硬编码</div>
+          <div class="fc-desc" style="margin-top:6px">
+            三路合并签入 Git 当源码审 Diff；<code>543 个</code>跨家同名模型实查 <span class="badge-a">[A]</span>：
+          </div>
+          <table class="t compact" style="margin-top:12px">
+            <tbody>
+              <tr class="row-hl-rose">
+                <td class="k">价格不同</td>
+                <td style="width:45%"><div class="bar-track"><div class="bar-fill rose" style="width:69%"></div></div></td>
+                <td class="k">69% (376)</td>
+              </tr>
+              <tr class="row-hl-rose">
+                <td class="k">窗口不同</td>
+                <td><div class="bar-track"><div class="bar-fill amber" style="width:47%"></div></div></td>
+                <td class="k">47% (254)</td>
+              </tr>
+              <tr>
+                <td>Sonnet 4.5 跨 15 家</td>
+                <td colspan="2"><span class="tag rose">maxTokens 8k vs 64k（差 8×）</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="focus-card rose" style="justify-content:space-between;padding:16px">
+        <div>
+          <div class="fc-num">2.1 万 → 9.9 万行 (4.6×)</div>
+          <div class="fc-title" style="margin-top:6px">坑 2 · 别轻易弃用原生 Tool Calling</div>
+          <div class="fc-desc" style="margin-top:6px">
+            <code>PI_DIALECT</code> 显式开启 <code>11 种</code>纯文本方言（自研省 <code>46%</code> 方言已删），多填三类故障：
+          </div>
+          <ul class="chk-list" style="margin-top:12px">
+            <li><strong>① 伪造返回</strong>：模型自编 <code>&lt;tool_response&gt;</code> 需扫黑名单掐流</li>
+            <li><strong>② 标签打错</strong>：GLM 闭合标签误打需三态缓冲修补</li>
+            <li><strong>③ 双路抢答</strong>：OpenRouter 双通道并发需锁定首个真工具名</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge amber">
+      <span class="b-tag">下一章</span>
+      <span>TS 层能做的保护都做完了，为什么还要跨语言自己写 8.3 万行 Rust？</span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src"><b>catalog/src/models.json · scripts/generate-models.ts:69-110 · ai/src/dialect/owned-stream.ts:19-31 · glm.ts:403 · agent-loop.ts:1500</b></span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

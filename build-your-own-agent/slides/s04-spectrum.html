@@ -1,119 +1,88 @@
-<section class="slide" data-ch="CH1 定义" data-title="决策权谱系：Chatbot → Workflow → Agent → Multi-Agent">
+<section class="slide" data-ch="01 什么活该用" data-title="控制权五档：能用代码写死顺序，就别做成 Agent">
   <div class="s-head">
-    <div class="s-kicker"><span class="dot emerald"></span>CH 1 · 定义</div>
-    <h1 class="s-title">"是不是 Agent"不是二选一，是<span class="hl-e">决策权交出去多少</span></h1>
-    <div class="s-sub">Anthropic 口径：<b style="color:#e2e8f0">workflow</b> = "用预定义的代码路径编排模型与工具"，<b style="color:#e2e8f0">agent</b> = "模型自己动态决定流程和工具用法"。中间连续。</div>
+    <div class="nav-rail">
+      <span class="step on">01 什么活该用</span><span class="arr">→</span>
+      <span class="step">02 底座管哪五件事</span><span class="arr">→</span>
+      <span class="step">03 两个开源样本</span><span class="arr">→</span>
+      <span class="step">04 模型账本与起步</span>
+    </div>
+    <h1 class="s-title">控制权五档：<span class="hl-e">能用代码写死顺序</span>，就别做成 Agent</h1>
   </div>
 
   <div class="s-body">
-    <div class="figure plain">
-      <svg viewBox="0 0 1162 422" xmlns="http://www.w3.org/2000/svg">
+    <div class="figure">
+      <svg viewBox="0 0 1120 330" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="spec-grad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%"   stop-color="#22d3ee" stop-opacity=".85"/>
-            <stop offset="35%"  stop-color="#34d399" stop-opacity=".85"/>
-            <stop offset="65%"  stop-color="#fbbf24" stop-opacity=".85"/>
-            <stop offset="100%" stop-color="#fb7185" stop-opacity=".85"/>
+          <linearGradient id="sp-g" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#22d3ee"/>
+            <stop offset="45%" stop-color="#34d399"/>
+            <stop offset="75%" stop-color="#fbbf24"/>
+            <stop offset="100%" stop-color="#fb7185"/>
           </linearGradient>
         </defs>
-          <g transform="translate(-20.0,-21.4) scale(1.0435)">
-          <g transform="translate(0,46)">
 
-        <!-- 引出线（先画） -->
-        <path d="M 128 190 L 128 220" stroke="#334155" stroke-width="1"/>
-        <path d="M 352 190 L 352 220" stroke="#334155" stroke-width="1"/>
-        <path d="M 576 190 L 576 220" stroke="#334155" stroke-width="1"/>
-        <path d="M 800 190 L 800 220" stroke="#334155" stroke-width="1"/>
-        <path d="M 1024 190 L 1024 220" stroke="#334155" stroke-width="1"/>
+        <rect x="16" y="132" width="204" height="118" rx="8" fill="rgba(8,51,68,.42)" stroke="#22d3ee" stroke-width="1.6"/>
+        <text x="32" y="158" fill="#22d3ee" font-size="12" font-weight="700">01 Chatbot</text>
+        <text x="32" y="184" fill="#fff" font-size="15" font-weight="700">单轮纯问答</text>
+        <text x="32" y="210" fill="#cbd5e1" font-size="12">无工具不碰环境</text>
+        <text x="32" y="232" fill="#94a3b8" font-size="11">例：解释报错含义</text>
 
-        <!-- ① Chatbot -->
-        <rect x="24" y="40" width="208" height="150" rx="8" fill="#0f172a"/>
-        <rect x="24" y="40" width="208" height="150" rx="8" fill="rgba(8,51,68,.4)" stroke="#22d3ee" stroke-width="1.5"/>
-        <text x="40" y="63" fill="#22d3ee" font-size="9" font-weight="600">01</text>
-        <text x="40" y="86" fill="#fff" font-size="13" font-weight="600">对话式</text>
-        <text x="40" y="103" fill="#94a3b8" font-size="9">Chatbot</text>
-        <text x="40" y="128" fill="#cbd5e1" font-size="9.5">单轮问答</text>
-        <text x="40" y="144" fill="#cbd5e1" font-size="9.5">无工具 · 无状态</text>
-        <path d="M 40 152 L 216 152" stroke="#1e293b" stroke-width="1"/>
-        <text x="40" y="168" fill="#94a3b8" font-size="8.5">例：问它「这段报错啥意思」</text>
-        <text x="40" y="181" fill="#64748b" font-size="8.5">答完就结束，动手的是你</text>
+        <rect x="237" y="104" width="204" height="146" rx="8" fill="rgba(6,78,59,.38)" stroke="#34d399" stroke-width="1.6"/>
+        <text x="253" y="130" fill="#34d399" font-size="12" font-weight="700">02 提示链</text>
+        <text x="253" y="156" fill="#fff" font-size="15" font-weight="700">固定工序流水线</text>
+        <text x="253" y="182" fill="#cbd5e1" font-size="12">顺序写死逐步填空</text>
+        <text x="253" y="232" fill="#94a3b8" font-size="11">例：提取→翻译→润色</text>
 
-        <!-- ② Prompt Chain -->
-        <rect x="248" y="40" width="208" height="150" rx="8" fill="#0f172a"/>
-        <rect x="248" y="40" width="208" height="150" rx="8" fill="rgba(6,78,59,.4)" stroke="#34d399" stroke-width="1.5"/>
-        <text x="264" y="63" fill="#34d399" font-size="9" font-weight="600">02</text>
-        <text x="264" y="86" fill="#fff" font-size="13" font-weight="600">提示链</text>
-        <text x="264" y="103" fill="#94a3b8" font-size="9">Prompt Chaining</text>
-        <text x="264" y="128" fill="#cbd5e1" font-size="9.5">顺序写死的多步</text>
-        <text x="264" y="144" fill="#cbd5e1" font-size="9.5">模型只负责填空</text>
-        <path d="M 264 152 L 440 152" stroke="#1e293b" stroke-width="1"/>
-        <text x="264" y="168" fill="#94a3b8" font-size="8.5">例：英文周报转中文</text>
-        <text x="264" y="181" fill="#64748b" font-size="8.5">抽取 → 翻译 → 校对，写死</text>
+        <rect x="458" y="76" width="204" height="174" rx="8" fill="rgba(6,78,59,.45)" stroke="#34d399" stroke-width="1.8"/>
+        <text x="474" y="102" fill="#34d399" font-size="12" font-weight="700">03 Workflow</text>
+        <text x="474" y="128" fill="#fff" font-size="15" font-weight="700">代码定流程</text>
+        <text x="474" y="154" fill="#cbd5e1" font-size="12">程序员管分支跳转</text>
+        <text x="474" y="176" fill="#cbd5e1" font-size="12">模型只填节点内容</text>
+        <text x="474" y="232" fill="#94a3b8" font-size="11">例：工单分类分流</text>
 
-        <!-- ③ Workflow -->
-        <rect x="472" y="40" width="208" height="150" rx="8" fill="#0f172a"/>
-        <rect x="472" y="40" width="208" height="150" rx="8" fill="rgba(6,78,59,.4)" stroke="#34d399" stroke-width="1.5"/>
-        <text x="488" y="63" fill="#34d399" font-size="9" font-weight="600">03</text>
-        <text x="488" y="86" fill="#fff" font-size="13" font-weight="600">工作流</text>
-        <text x="488" y="103" fill="#94a3b8" font-size="9">Workflow</text>
-        <text x="488" y="128" fill="#cbd5e1" font-size="9.5">代码定路径</text>
-        <text x="488" y="144" fill="#cbd5e1" font-size="9.5">模型定内容</text>
-        <path d="M 488 152 L 664 152" stroke="#1e293b" stroke-width="1"/>
-        <text x="488" y="168" fill="#94a3b8" font-size="8.5">例：客服工单分流</text>
-        <text x="488" y="181" fill="#64748b" font-size="8.5">代码判类别，模型写回复</text>
+        <rect x="679" y="46" width="204" height="204" rx="8" fill="rgba(120,53,15,.42)" stroke="#fbbf24" stroke-width="2.4"/>
+        <text x="695" y="72" fill="#fbbf24" font-size="12" font-weight="700">04 单 Agent ★</text>
+        <text x="695" y="98" fill="#fff" font-size="15" font-weight="700">模型定步骤</text>
+        <text x="695" y="124" fill="#fde68a" font-size="12">自己搜改测循环</text>
+        <text x="695" y="146" fill="#cbd5e1" font-size="12">代码给工具与护栏</text>
+        <text x="695" y="232" fill="#fcd34d" font-size="11">例：修复线上 Bug</text>
 
-        <!-- ④ Agent -->
-        <rect x="696" y="40" width="208" height="150" rx="8" fill="#0f172a"/>
-        <rect x="696" y="40" width="208" height="150" rx="8" fill="rgba(120,53,15,.3)" stroke="#fbbf24" stroke-width="2"/>
-        <text x="712" y="63" fill="#fbbf24" font-size="9" font-weight="600">04 · 本场主角</text>
-        <text x="712" y="86" fill="#fff" font-size="13" font-weight="600">智能体</text>
-        <text x="712" y="103" fill="#94a3b8" font-size="9">Agent</text>
-        <text x="712" y="128" fill="#fff" font-size="9.5">模型定路径</text>
-        <text x="712" y="144" fill="#fff" font-size="9.5">代码只给护栏</text>
-        <path d="M 712 152 L 888 152" stroke="#1e293b" stroke-width="1"/>
-        <text x="712" y="168" fill="#94a3b8" font-size="8.5">例：让它修一个 bug</text>
-        <text x="712" y="181" fill="#64748b" font-size="8.5">自己找文件、改、跑测试</text>
+        <rect x="900" y="16" width="204" height="234" rx="8" fill="rgba(136,19,55,.42)" stroke="#fb7185" stroke-width="1.8"/>
+        <text x="916" y="42" fill="#fb7185" font-size="12" font-weight="700">05 多 Agent</text>
+        <text x="916" y="68" fill="#fff" font-size="15" font-weight="700">买上下文隔离</text>
+        <text x="916" y="94" fill="#fecdd3" font-size="12">拆子会话分头探路</text>
+        <text x="916" y="116" fill="#cbd5e1" font-size="12">互不污染主工作台</text>
+        <text x="916" y="232" fill="#fda4af" font-size="11">例：多仓并行只读查</text>
 
-        <!-- ⑤ Multi-Agent -->
-        <rect x="920" y="40" width="208" height="150" rx="8" fill="#0f172a"/>
-        <rect x="920" y="40" width="208" height="150" rx="8" fill="rgba(136,19,55,.4)" stroke="#fb7185" stroke-width="1.5"/>
-        <text x="936" y="63" fill="#fb7185" font-size="9" font-weight="600">05</text>
-        <text x="936" y="86" fill="#fff" font-size="13" font-weight="600">多智能体</text>
-        <text x="936" y="103" fill="#94a3b8" font-size="9">Multi-Agent</text>
-        <text x="936" y="128" fill="#cbd5e1" font-size="9.5">Agent 再派生 Agent</text>
-        <text x="936" y="144" fill="#cbd5e1" font-size="9.5">主收益是上下文隔离</text>
-        <path d="M 936 152 L 1112 152" stroke="#1e293b" stroke-width="1"/>
-        <text x="936" y="168" fill="#94a3b8" font-size="8.5">例：调研派 3 个子 agent</text>
-        <text x="936" y="181" fill="#64748b" font-size="8.5">各查一块，主 agent 汇总</text>
-
-        <!-- 谱系条 -->
-        <rect x="24" y="220" width="1104" height="26" rx="13" fill="url(#spec-grad)"/>
-        <text x="574" y="238" fill="#020617" font-size="11" font-weight="700" text-anchor="middle">谁 决 定 下 一 步</text>
-        <text x="44" y="238" fill="#020617" font-size="9.5" font-weight="600">人 / 代码</text>
-        <text x="1108" y="238" fill="#020617" font-size="9.5" font-weight="600" text-anchor="end">模型</text>
-
-        <!-- 两端注解 -->
-        <text x="24" y="274" fill="#22d3ee" font-size="10" font-weight="600">← 确定性高</text>
-        <text x="24" y="292" fill="#64748b" font-size="9">可预测 · 可测试 · 可复现 · 便宜 · 出事好定位</text>
-        <text x="24" y="310" fill="#475569" font-size="8.5">代价：遇到没写过的分支就抓瞎</text>
-
-        <text x="1128" y="274" fill="#fb7185" font-size="10" font-weight="600" text-anchor="end">灵活性高 →</text>
-        <text x="1128" y="292" fill="#64748b" font-size="9" text-anchor="end">能吃长尾 · 能自我纠错 · 能处理没预设过的情况</text>
-        <text x="1128" y="310" fill="#475569" font-size="8.5" text-anchor="end">代价：贵 · 慢 · 难复现 · 出事难归因</text>
-      
-          </g>
-        
-          </g>
-        </svg>
+        <rect x="16" y="272" width="1088" height="40" rx="20" fill="url(#sp-g)"/>
+        <text x="38" y="297" fill="#020617" font-size="13" font-weight="700">◀ 越往左越便宜好测</text>
+        <text x="1082" y="297" fill="#020617" font-size="13" font-weight="700" text-anchor="end">越往右越抗意外难排错 ▶</text>
+      </svg>
     </div>
 
-    <div class="takeaway">
-      <b>工程准则 →</b> 不要问"该不该上 agent"，要问"<b>这一段决策能不能写死</b>"。能写死的写死，写不死的才交给模型 —— 绝大多数生产系统的正解是 <b>workflow 骨架 + 局部 agent</b>。
+    <div class="cards c3" style="flex:none">
+      <div class="focus-card cyan" style="padding:10px 14px">
+        <div class="fc-title">先写死骨架</div>
+        <div class="fc-desc">能用 <code>if-else</code> 定死的工序，别让模型每轮现猜。</div>
+      </div>
+      <div class="focus-card amber" style="padding:10px 14px">
+        <div class="fc-title">局部再放权</div>
+        <div class="fc-desc">线上稳妥做法：<strong>大流程用代码写死，局部难点让模型自己试</strong>。</div>
+      </div>
+      <div class="focus-card rose" style="padding:10px 14px">
+        <div class="fc-title">别随便拆多 Agent</div>
+        <div class="fc-desc">多 Agent 花 <strong>15× Token</strong> 买的是隔离，不是免费提速。</div>
+      </div>
+    </div>
+
+    <div class="bridge">
+      <span class="b-tag">往下问</span>
+      <span>Workflow 和 Agent 分清了。拿到一个具体需求，怎么快速判断用哪档？</span>
     </div>
   </div>
 
   <div class="s-foot">
-    <span class="src">分类依据 · Anthropic《Building Effective AI Agents》(2024-12) · 五种 workflow 模式定义见 CH3</span>
+    <span class="src">分类依据 · Anthropic《Building Effective AI Agents》(2024-12-19) · 多代理倍率出自 Anthropic《Multi-agent research system》(2025-06-13)</span>
     <span class="spacer"></span>
     <span class="pg"></span>
   </div>

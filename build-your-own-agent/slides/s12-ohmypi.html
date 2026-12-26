@@ -1,0 +1,86 @@
+<section class="slide" data-ch="03 两个开源样本" data-title="极繁样本 oh-my-pi：扩写 6 倍加了哪四样，怎么防上游合并冲突">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 什么活该用</span><span class="arr">→</span>
+      <span class="step">02 底座管哪五件事</span><span class="arr">→</span>
+      <span class="step on emerald">03 两个开源样本</span><span class="arr">→</span>
+      <span class="step">04 模型账本与起步</span>
+    </div>
+    <h1 class="s-title">极繁样本 <code>oh-my-pi</code>：扩写 6 倍加了哪四样，怎么<span class="hl-e">防上游冲突</span></h1>
+  </div>
+
+  <div class="s-body">
+    <div class="kpis">
+      <div class="kpi rose">
+        <div class="v">630,753 TS + 69,901 Rust</div>
+        <div class="d">比 pi 扩了 5.7× · 本地 <code>v16.3.12</code> 实测</div>
+      </div>
+      <div class="kpi violet">
+        <div class="v">388,486 行测试</div>
+        <div class="d">1,568 个测试文件 + 121 篇设计记录</div>
+      </div>
+      <div class="kpi emerald">
+        <div class="v">核心改动 ≤ 4 处</div>
+        <div class="d"><code>FORK.md</code> 给改上游核心设了硬上限</div>
+      </div>
+    </div>
+
+    <div class="cols c64">
+      <div class="stack" style="justify-content:space-between">
+        <div class="cards c2" style="flex:1">
+          <div class="card emerald">
+            <div class="card-head"><span class="card-dot emerald"></span><h3><code>hashline</code> 防改错行</h3></div>
+            <p>读文件时打 <strong>4 位指纹</strong>，内容一变指纹失效就拒改。</p>
+          </div>
+          <div class="card cyan">
+            <div class="card-head"><span class="card-dot cyan"></span><h3>两级工具按需取</h3></div>
+            <p>默认<strong>只挂 6 个</strong>，长尾工具靠本地 <code>BM25</code> 现搜。</p>
+          </div>
+          <div class="card amber">
+            <div class="card-head"><span class="card-dot amber"></span><h3><code>snapcompact</code> 压成图</h3></div>
+            <p>旧对话在本地渲染成点阵图走视觉输入，<strong>不额外调模型</strong>。</p>
+          </div>
+          <div class="card rose">
+            <div class="card-head"><span class="card-dot rose"></span><h3><code>TTSR + advisor</code></h3></div>
+            <p>流式匹配违规当场打断；另开只读实例在旁边纠偏。</p>
+          </div>
+        </div>
+        <div style="font-size:11px; color:var(--muted); padding:2px 4px">
+          注：第 3 讲会按最新 <code>v17.2.3</code>（约 153 万行代码）逐项核对哪些重度改造真留下来了。
+        </div>
+      </div>
+
+      <div class="figure" style="padding:10px 12px">
+        <svg viewBox="0 0 430 286" xmlns="http://www.w3.org/2000/svg">
+          <text x="12" y="22" fill="#34d399" font-size="13" font-weight="700">FORK.md 三层防冲突法</text>
+
+          <rect x="12" y="38" width="406" height="58" rx="8" fill="rgba(136,19,55,.35)" stroke="#fb7185" stroke-width="1.5"/>
+          <text x="26" y="62" fill="#fb7185" font-size="13" font-weight="700">Tier 2 · 改核心 ≤4处</text>
+          <text x="26" y="83" fill="#cbd5e1" font-size="11.5">每次同步必解冲突，严控数量</text>
+
+          <rect x="12" y="108" width="406" height="58" rx="8" fill="rgba(120,53,15,.35)" stroke="#fbbf24" stroke-width="1.5"/>
+          <text x="26" y="132" fill="#fbbf24" font-size="13" font-weight="700">Tier 1 · 加1行注册入口</text>
+          <text x="26" y="153" fill="#cbd5e1" font-size="11.5">上游发新版多半能自动合并</text>
+
+          <rect x="12" y="178" width="406" height="58" rx="8" fill="rgba(6,78,59,.42)" stroke="#34d399" stroke-width="2"/>
+          <text x="26" y="202" fill="#34d399" font-size="13" font-weight="700">Tier 0 · 自建目录零冲突</text>
+          <text x="26" y="223" fill="#fff" font-size="11.5">不碰上游代码，优先走这层</text>
+
+          <rect x="12" y="248" width="406" height="32" rx="6" fill="rgba(2,6,23,.75)" stroke="#34d399" stroke-width="1.2" stroke-dasharray="5,3"/>
+          <text x="215" y="269" fill="#fcd34d" font-size="11.5" font-weight="700" text-anchor="middle">巧招：给上游提 1 行空钩子 PR，把 Tier 2 变 Tier 0</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="bridge amber">
+      <span class="b-tag">下一章</span>
+      <span>底座选薄还是选厚心里有数了。那底座里面装哪家模型最划算？</span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">一手取证 · <b>oh-my-pi/FORK.md</b> · 本地 <b>v16.3.12</b> 源码行数实测（Mario Zechner 2025 + Can Bölük 2025–2026）</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

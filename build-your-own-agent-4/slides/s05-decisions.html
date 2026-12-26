@@ -1,0 +1,32 @@
+<section class="slide" data-ch="01 立项与取舍" data-title="四项反常规取舍：不追模型接口，把功夫花在工具边界上">
+  <div class="s-head" style="margin-bottom:10px">
+    <div class="nav-rail"><span class="step on">01 立项与取舍</span><span class="arr">→</span><span class="step">02 内核与防拒答</span><span class="arr">→</span><span class="step">03 逆向工作流</span><span class="arr">→</span><span class="step">04 拆台、审计与收口</span></div>
+    <h1 class="s-title">四项反常规取舍：<span class="hl-a">不追模型接口</span>，把功夫花在工具边界上</h1>
+  </div>
+
+  <div class="s-body" style="gap:10px">
+    <div class="card violet" style="padding:8px 13px; flex:none">
+      <p style="font-size:11px; line-height:1.5; color:#e2e8f0"><strong>借三家</strong>：<code>pi</code> 单循环/注册表 · <code>omp</code> 预算/摊代价（自带图误写 <code>64/18,610</code>，实测 <code>83/24,229</code>、首提交 <code>66/19,936</code>）· <code>CC</code> Skill/MCP；砍掉 LSP/自研Shell/向量库等 6 项。</p>
+    </div>
+
+    <div class="figure" style="padding:7px 12px; flex:none">
+      <table class="t compact">
+        <thead><tr><th style="width:29%">做法</th><th style="width:34%">图什么</th><th style="width:37%">付的账</th></tr></thead>
+        <tbody>
+          <tr><td class="k">① TS → Go 单二进制</td><td>没装运行时的实验机 <code>scp</code> 即用</td><td>手写 <code>507行</code> MCP 与 TUI，<strong>不支持 Windows</strong></td></tr>
+          <tr><td class="k">② tmux 调现成 CLI<span class="note"><code>Codex + Claude</code></span></td><td>直接用现成能力与包月订阅</td><td>绑死外部登录态与周级变动，<strong>两层权限打架</strong></td></tr>
+          <tr><td class="k">③ 默认加审批框<span class="note">模型对恶意样本拒绝率仅 <code>0.86%</code></span></td><td>想在代码层拦样本投毒</td><td><strong style="color:#fb7185">现在到处漏风</strong>（P15 细讲 7 个洞）</td></tr>
+          <tr><td class="k">④ 改代码 → 读二进制<span class="note"><code>"omp is a platform, 0xAF-Re is a tool"</code></span></td><td>多写观察界面与只读解析</td><td><strong>不适合拿来日常写代码</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bridge emerald"><span class="b-tag">下一章</span><span>定下「Go 单文件 + 调外部 CLI」之后，2,086 行内核是怎么搭起来的？</span></div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">基线 <b>926e615</b> · <code>docs/diagrams/07-vs-oh-my-pi.svg</code> · <code>clitmux.go</code>（731 行）· <code>config.example.json:29-35</code> · <code>0.86%</code> 引自第一讲 R09 · R01 §3–5</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

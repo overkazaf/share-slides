@@ -1,0 +1,69 @@
+<section class="slide" data-ch="大纲" data-title="全讲大纲：分四段算清每一层重度改造的代价">
+  <div class="s-head">
+    <h1 class="s-title">全讲大纲：分四段算清每一层<span class="hl">重度改造的代价</span></h1>
+  </div>
+
+  <div class="s-body">
+    <div class="outline-flow">
+      <div class="outline-stage cyan">
+        <div class="st-no"><span>01</span><span>P03–05</span></div>
+        <div class="st-title">规模与自举</div>
+        <div class="st-thesis">先更正前讲 3 处偏差，看 1 个人怎么维护 153 万行？</div>
+        <ul>
+          <li><b>前讲三处更正</b></li>
+          <li><b>6.45× 代码账本</b></li>
+          <li><b>2,564 提交机器人自举</b></li>
+        </ul>
+        <div class="st-link">代码量涨了 6 倍，内核与模型边界改了什么？▸</div>
+      </div>
+
+      <div class="outline-stage violet">
+        <div class="st-no"><span>02</span><span>P06–10</span></div>
+        <div class="st-title">内核与容错</div>
+        <div class="st-thesis">面对不稳定的模型与网关，底座怎么守住确定性？</div>
+        <ul>
+          <li><b>40 钩子切包与 13 行读写锁</b></li>
+          <li><b>真实子代理信箱</b></li>
+          <li><b>缩微胶片本地恢复</b></li>
+          <li><b>seenLines 禁改与模型目录</b></li>
+        </ul>
+        <div class="st-link">TS 层保护做到头了，为什么还要写 8 万行 Rust？▸</div>
+      </div>
+
+      <div class="outline-stage amber">
+        <div class="st-no"><span>03</span><span>P11–13</span></div>
+        <div class="st-title">Rust 同进程账单</div>
+        <div class="st-thesis">60 个命令塞进主进程，省了啥、赔了啥？</div>
+        <ul>
+          <li><b>68.6% 给日志脱水省 Token</b></li>
+          <li><b>重写 OS 四层隔离</b></li>
+          <li><b>0.86× 更慢与 285MB 包体</b></li>
+        </ul>
+        <div class="st-link">AI 高频提代码，靠什么防止架构腐烂？▸</div>
+      </div>
+
+      <div class="outline-stage emerald">
+        <div class="st-no"><span>04</span><span>P14–16</span></div>
+        <div class="st-title">规则、评测与取舍</div>
+        <div class="st-thesis">提示词管不住模型怎么办，我们该借鉴哪五条？</div>
+        <ul>
+          <li><b>三桶分流与 309 次 Stop 硬闸</b></li>
+          <li><b>文档嵌二进制与改码评测</b></li>
+          <li><b>5 用 6 不用总清单</b></li>
+        </ul>
+        <div class="st-link">理清取舍清单 → 第 4 讲写行业专用 Agent</div>
+      </div>
+    </div>
+
+    <div class="bridge amber">
+      <span class="b-tag">口径说明</span>
+      <span>锁在 <code>09a7c8656</code>（<code>v17.2.3</code>）；本机无 <code>bun</code>，未实跑或手算数据均标黄 <span class="badge-b">[B]</span>。</span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">取证笔记 · <b>build-your-own-agent-3/research/</b>（R01–R09 共 8 份 4,624 行）· 对照同日 <b>earendil-works/pi 583f153</b></span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

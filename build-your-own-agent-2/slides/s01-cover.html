@@ -1,20 +1,20 @@
-<section class="slide cover" data-ch="封面" data-title="Build Your Own Agent · Chapter 2 · Anatomy of pi">
+<section class="slide cover" data-ch="封面" data-title="解剖 pi：11.2 万行代码拆到行号">
   <div class="cover-inner">
-    <div class="cover-tag"><span class="pulse"></span>BUILD YOUR OWN AGENT · CHAPTER 2 · ANATOMY OF PI</div>
-    <h1>解剖 <span class="accent">pi</span>：把一个 harness 拆到底</h1>
+    <div class="cover-tag"><span class="pulse"></span>BUILD YOUR OWN AGENT · CHAPTER 2 · PI</div>
+    <h1>解剖 <span class="accent">pi</span>：11.2 万行代码拆到行号</h1>
     <div class="cover-sub">
-      第 (2) 讲 · 源码级精讲：<b style="color:#e2e8f0">循环</b>、<b style="color:#e2e8f0">会话</b>、<b style="color:#e2e8f0">上下文</b>、<b style="color:#e2e8f0">工具</b>、<b style="color:#e2e8f0">外壳</b><br>
-      上一讲讲清了「需要哪几样」，这一讲把每一样摊成源码。<br>
-      下一讲拆同源的另一极：<span style="color:#fb7185">oh-my-pi</span> 的实现原理。
+      上一讲聊了 Agent 需要哪 6 块积木；这一讲直接拆 <code>earendil-works/pi</code>（<code>v0.83.0</code> · <code>583f153</code>）。<br>
+      只看一个问题：<b style="color:#e2e8f0">一个能当日常主力用的极简底座，比教科书那 6 行伪代码多出来的 600 多行到底在干嘛？</b><br>
+      最后顺带整理仓库里 <b style="color:#34d399">12 条好抄的工程做法</b>，下一讲再去对照 153 万行的 <span style="color:#fb7185">oh-my-pi</span>。
     </div>
-    <div class="cover-meta">
-      <div><b>主张</b><br>难点不在调工具，在调完之后的所有事</div>
-      <div><b>样本</b><br>earendil-works/pi · v0.83.0 · 本地实测</div>
-      <div><b>落点</b><br>12 条可抄清单，每条带行号与成本</div>
+    <div class="cover-meta" style="max-width:920px">
+      <div><b>接着上一讲</b><br>从概念积木落到真能跑起来的最小工程实现</div>
+      <div><b>代码版本</b><br>earendil-works/pi · v0.83.0 · commit 583f153（2026-08-01）</div>
+      <div><b>顺手带走</b><br>3 处上讲说法更正 + 12 条工程做法 + 下讲 oh-my-pi 预告</div>
     </div>
   </div>
   <div class="s-foot">
-    <span class="src">取证基线 · <b>583f153</b> · 2026-08-01 · 本地 v0.83.0 实测　|　<b style="color:#94a3b8">Discord</b> discord.gg/vrjd7wQ8 · <b style="color:#94a3b8">小红书</b> 科学防抖大队长 · <b style="color:#94a3b8">仓库</b> github.com/overkazaf/share-slides</span>
+    <span class="src">代码基线 · <b>583f153</b> · 2026-08-01 · v0.83.0 浅克隆实测（发版记录查 CHANGELOG）　|　<b style="color:#94a3b8">Discord</b> discord.gg/vrjd7wQ8 · <b style="color:#94a3b8">小红书</b> 科学防抖大队长 · <b style="color:#94a3b8">仓库</b> github.com/overkazaf/share-slides</span>
     <span class="spacer"></span>
     <span class="pg"></span>
   </div>

@@ -1,0 +1,70 @@
+<section class="slide" data-ch="04 工具与外围" data-title="默认只开 4 把工具：一半提示词给了 edit，匹配就是两次 indexOf">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 代码分布</span><span class="arr">→</span>
+      <span class="step">02 主循环与容错</span><span class="arr">→</span>
+      <span class="step">03 会话与上下文</span><span class="arr">→</span>
+      <span class="step on amber">04 工具与外围</span>
+    </div>
+    <h1 class="s-title">默认只开 4 把工具：一半提示词给了 <span class="hl-r">edit</span>，匹配就是<span class="hl">两次 indexOf</span></h1>
+  </div>
+
+  <div class="s-body">
+    <div class="cols c64">
+      <div class="figure">
+        <svg viewBox="0 0 650 340" xmlns="http://www.w3.org/2000/svg">
+          <text x="14" y="24" fill="#cbd5e1" font-size="12.5" font-weight="700">默认 4 把工具的提示词长度（一共 2,595 字）</text>
+
+          <text x="14" y="68" fill="#fb7185" font-size="13.5" font-weight="700">edit</text>
+          <rect x="78" y="48" width="400" height="28" rx="5" fill="rgba(136,19,55,.48)" stroke="#fb7185" stroke-width="1.5"/>
+          <text x="488" y="67" fill="#ffffff" font-size="12" font-weight="700">1,388 字 (53%)</text>
+
+          <text x="14" y="114" fill="#34d399" font-size="13" font-weight="700">read</text>
+          <rect x="78" y="94" width="142" height="28" rx="5" fill="rgba(6,78,59,.45)" stroke="#34d399" stroke-width="1.3"/>
+          <text x="230" y="113" fill="#cbd5e1" font-size="12" font-weight="600">492 字</text>
+
+          <text x="14" y="160" fill="#fbbf24" font-size="13" font-weight="700">bash</text>
+          <rect x="78" y="140" width="126" height="28" rx="5" fill="rgba(120,53,15,.45)" stroke="#fbbf24" stroke-width="1.3"/>
+          <text x="214" y="159" fill="#cbd5e1" font-size="12" font-weight="600">437 字 · 输出留尾部 2,000行/50KB，全量写临时文件</text>
+
+          <text x="14" y="206" fill="#22d3ee" font-size="13" font-weight="700">write</text>
+          <rect x="78" y="186" width="80" height="28" rx="5" fill="rgba(8,51,68,.48)" stroke="#22d3ee" stroke-width="1.3"/>
+          <text x="168" y="205" fill="#cbd5e1" font-size="12" font-weight="600">278 字</text>
+
+          <rect x="14" y="244" width="622" height="72" rx="7" fill="rgba(30,41,59,.55)" stroke="#475569" stroke-width="1.3" stroke-dasharray="5,3"/>
+          <text x="28" y="272" fill="#e2e8f0" font-size="12" font-weight="700">默认关掉 grep / find / ls，每轮省 591 字</text>
+          <text x="28" y="298" fill="#94a3b8" font-size="11.5">system-prompt.ts:97 自动加一句说明：让模型在 bash 里跑 rg / find</text>
+        </svg>
+      </div>
+
+      <div class="stack">
+        <div class="focus-card amber" style="flex:1">
+          <div class="fc-num">两次 indexOf</div>
+          <div class="fc-title">edit-diff.ts（560 行纯函数）</div>
+          <div class="fc-desc">先精确找，找不到就把引号、横线、行尾空白等 5 类字符统一后再找（缩进和大小写不放宽）；模糊口径命中 <code>&gt;1处</code>直接拒改。</div>
+        </div>
+        <div class="focus-card emerald" style="flex:1">
+          <div class="fc-num">从后往前改</div>
+          <div class="fc-title">同一份文件快照上逆序替换</div>
+          <div class="fc-desc">有一处对不上就整批不写盘。</div>
+        </div>
+        <div class="focus-card cyan" style="flex:1">
+          <div class="fc-num">6 种报错提示</div>
+          <div class="fc-title">回显原参数，方便模型自己改对</div>
+          <div class="fc-desc">先兼容写歪的字段名；失败时把入参带回去并给 <code>6种</code>改法说明。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge">
+      <span class="b-tag">往下看</span>
+      <span>工具既能改文件又能跑 <code>bash</code> —— <b>为什么 pi 里连一个权限确认弹窗都没写？</b></span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src"><b>core/tools/index.ts:84</b> · <b>system-prompt.ts:97</b> · <b>truncate.ts:11</b> · <b>edit-diff.ts:33-54 / :251 / :333</b> · <b>583f153</b> · <b>research/P06</b></span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

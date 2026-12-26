@@ -1,0 +1,70 @@
+<section class="slide" data-ch="03 会话与上下文" data-title="上下文压缩：切点避开 toolResult，读写过的文件靠代码记账">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 代码分布</span><span class="arr">→</span>
+      <span class="step">02 主循环与容错</span><span class="arr">→</span>
+      <span class="step on violet">03 会话与上下文</span><span class="arr">→</span>
+      <span class="step">04 工具与外围</span>
+    </div>
+    <h1 class="s-title">上下文压缩：切点避开 <span class="hl-r">toolResult</span>，读写过的文件靠代码记账</h1>
+  </div>
+
+  <div class="s-body">
+    <div class="figure" style="flex:none;height:164px;padding:10px 14px">
+      <svg viewBox="0 0 1100 142" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="cp-v" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a78bfa"/></marker>
+        </defs>
+
+        <rect x="14" y="14" width="320" height="50" rx="7" fill="rgba(136,19,55,.34)" stroke="#fb7185" stroke-width="1.4"/>
+        <text x="174" y="44" fill="#fb7185" font-size="12.5" font-weight="700" text-anchor="middle">上次摘要 + 新增历史</text>
+
+        <rect x="344" y="14" width="244" height="50" rx="7" fill="rgba(120,53,15,.34)" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="5,3"/>
+        <text x="466" y="36" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">被劈开的那半轮补发 1 次摘要</text>
+        <text x="466" y="54" fill="#cbd5e1" font-size="11" text-anchor="middle">一次压缩最多发 2 个请求</text>
+
+        <line x1="602" y1="8" x2="602" y2="76" stroke="#22d3ee" stroke-width="2.6" stroke-dasharray="4,2"/>
+        <rect x="506" y="76" width="192" height="22" rx="5" fill="rgba(8,51,68,.9)" stroke="#22d3ee" stroke-width="1.2"/>
+        <text x="602" y="91" fill="#22d3ee" font-size="11" font-weight="700" text-anchor="middle">往后挪切点 · 不落 toolResult</text>
+
+        <rect x="616" y="14" width="470" height="50" rx="7" fill="rgba(6,78,59,.38)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="851" y="44" fill="#34d399" font-size="12.5" font-weight="700" text-anchor="middle">原样留住最近的对话（约 20,000 Token）</text>
+
+        <path d="M 174 64 L 174 120 L 228 120" fill="none" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#cp-v)"/>
+        <rect x="236" y="104" width="850" height="32" rx="6" fill="rgba(76,29,149,.34)" stroke="#a78bfa" stroke-width="1.4"/>
+        <text x="661" y="125" fill="#e2e8f0" font-size="12" text-anchor="middle">最后拼出来 ＝ <tspan fill="#a78bfa" font-weight="700">合并摘要</tspan> ＋ 代码自己累加的 <tspan fill="#ffffff" font-weight="700">&lt;read-files&gt; / &lt;modified-files&gt;</tspan> 清单</text>
+      </svg>
+    </div>
+
+    <div class="cards c3" style="flex:1">
+      <div class="focus-card cyan">
+        <div class="fc-num">窗口 − 16,384</div>
+        <div class="fc-title">剩固定余量触发，不装分词器</div>
+        <div class="fc-desc">200k 窗在 <code>91.8%</code> 触发，1M 窗在 <code>98.4%</code>；直接用「上轮真实用量 + <code>新字符/4</code>」估。</div>
+      </div>
+
+      <div class="focus-card violet">
+        <div class="fc-num">3 句 + 4 行</div>
+        <div class="fc-title">摘要提示词很短，原日志不删</div>
+        <div class="fc-desc">3 句话交代别接着聊天；4 行代码往树里追加 <code>compaction</code> 再重建内存上下文。</div>
+      </div>
+
+      <div class="focus-card emerald">
+        <div class="fc-num">4 条防死循环</div>
+        <div class="fc-title">避免反复触发压缩卡死</div>
+        <div class="fc-desc">换大窗模型免压 · 按时间戳防重 · 超窗最多救 <code>1次</code> · 只看最新一轮用量。</div>
+      </div>
+    </div>
+
+    <div class="bridge amber">
+      <span class="b-tag">进第四段</span>
+      <span>历史和窗口都管住了 —— <b>下面看该给模型配几把工具，外围那几万行代码又在干嘛。</b></span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src"><b>core/compaction/compaction.ts:132-321</b> · <b>agent-session.ts:2153-2156</b> · commit <b>583f153</b> · <b>research/P05 §3</b></span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

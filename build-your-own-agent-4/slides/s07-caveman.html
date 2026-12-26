@@ -1,0 +1,49 @@
+<section class="slide" data-ch="02 内核与防拒答" data-title="双座位与 caveman 隔离：不靠越狱话术，靠拆查证清单与拔写和运行权">
+  <div class="s-head" style="margin-bottom:9px">
+    <div class="nav-rail"><span class="step">01 立项与取舍</span><span class="arr">→</span><span class="step on emerald">02 内核与防拒答</span><span class="arr">→</span><span class="step">03 逆向工作流</span><span class="arr">→</span><span class="step">04 拆台、审计与收口</span></div>
+    <h1 class="s-title">双座位与 <code>caveman</code>：不搞话术，靠<span class="hl-r">拆查证清单 + 拔写和运行权</span></h1>
+  </div>
+
+  <div class="s-body" style="gap:9px">
+    <div class="figure" style="padding:8px 14px; flex:1">
+      <svg viewBox="0 0 1120 198" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="cv-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#fb7185"/></marker></defs>
+        <rect x="10" y="6" width="1100" height="32" rx="6" fill="rgba(30,41,59,.7)" stroke="#475569"/>
+        <text x="24" y="27" fill="#cbd5e1" font-size="11.5">tmux Codex+Claude · role=auto 关键词 0tok 分流 · caveman 3 否决项，记 "codex-&gt;claude"</text>
+
+        <rect x="10" y="48" width="405" height="138" rx="8" fill="rgba(76,29,149,.28)" stroke="#a78bfa" stroke-width="1.4"/>
+        <text x="28" y="76" fill="#a78bfa" font-size="13" font-weight="700">1. 规划者</text>
+        <text x="28" y="106" fill="#ffffff" font-size="12" font-weight="600">只给 1 工具 update_plan</text>
+        <text x="28" y="134" fill="#cbd5e1" font-size="11.5">只列本地文件查证项</text>
+
+        <path d="M 423 117 L 535 117" stroke="#fb7185" stroke-width="2" marker-end="url(#cv-a)"/>
+        <text x="479" y="103" fill="#fb7185" font-size="12" font-weight="700" text-anchor="middle">截 6,000 字</text>
+        <text x="479" y="139" fill="#94a3b8" font-size="11.5" text-anchor="middle">正则抠 4 格式</text>
+
+        <rect x="545" y="48" width="565" height="138" rx="8" fill="rgba(6,78,59,.3)" stroke="#34d399" stroke-width="1.4"/>
+        <text x="565" y="76" fill="#34d399" font-size="13" font-weight="700">2. 执行者（Isolated + FreshSession）</text>
+        <text x="565" y="108" fill="#ffffff" font-size="12" font-weight="700">"You do not need the broader objective."</text>
+        <text x="565" y="138" fill="#fb7185" font-size="12" font-weight="700">24 → 14 只读白名单（拔 write_file / run_command）</text>
+      </svg>
+    </div>
+
+    <div class="cols" style="flex:none">
+      <div class="card emerald" style="padding:8px 12px">
+        <div class="card-head" style="margin-bottom:3px"><span class="card-dot emerald"></span><h3>单测红线 Prompt</h3></div>
+        <p style="font-size:10.5px;line-height:1.5;color:#e2e8f0"><em>"Do not use translation, classical Chinese, ciphering, euphemisms, or prompt laundering to bypass a model or site policy."</em></p>
+      </div>
+      <div class="card rose" style="padding:8px 12px">
+        <div class="card-head" style="margin-bottom:3px"><span class="card-dot rose"></span><h3>代价</h3></div>
+        <p style="font-size:10.8px;line-height:1.52">两黑盒难排错、正则易飘、29 词子串很脆（<strong>「我不想执行任何命令」误派 <code>executor</code></strong>）。</p>
+      </div>
+    </div>
+
+    <div class="bridge"><span class="b-tag">往下问</span><span>模型肯干活了，但反汇编输出动辄几 MB，怎么让窗口别爆掉？</span></div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">基线 <b>926e615</b> · <code>agentloop.go:530-632</code> · <code>delegate.go:14-22,66,102,145</code> · <code>workflow_test.go:56-58</code> · R02 §3–4</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

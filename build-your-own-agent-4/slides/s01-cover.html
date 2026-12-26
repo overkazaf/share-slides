@@ -1,20 +1,20 @@
-<section class="slide cover" data-ch="封面" data-title="Build Your Own Agent · Chapter 4 · re-agent">
+<section class="slide cover" data-ch="封面" data-title="自建 re-agent（0xAF-Re）：从零写逆向专用 Agent 的得与失">
   <div class="cover-inner">
-    <div class="cover-tag"><span class="pulse"></span>BUILD YOUR OWN AGENT · CHAPTER 4 · RE-AGENT</div>
-    <h1>把一个行业的规矩，<span class="accent">写进骨架</span></h1>
+    <div class="cover-tag"><span class="pulse"></span>BUILD YOUR OWN AGENT · CHAPTER 4 · RE-AGENT (0xAF-Re)</div>
+    <h1>自建逆向专用 Agent：<span class="accent">做对了什么，欠了哪些账</span></h1>
     <div class="cover-sub">
-      第 (4) 讲 · 自建案例复盘：<b style="color:#e2e8f0">灵感来源</b>、<b style="color:#e2e8f0">实现原理</b>、<b style="color:#e2e8f0">功能点</b>、<b style="color:#e2e8f0">三方对比</b>、<b style="color:#e2e8f0">具体样例</b>、<b style="color:#e2e8f0">未来规划</b><br>
-      前三讲拆的是别人的 harness。这一讲拆一个<b style="color:#e2e8f0">从零写的</b>：<span style="color:#fbbf24">0xAF-Re</span>。<br>
-      本讲主讲人就是它的作者 —— <span style="color:#fb7185">所以对比章会先自我拆台</span>。
+      前两讲拆了 <code>pi</code> 的极简下限和 <code>oh-my-pi</code> 的工程上限，这一讲拆我自己从零写的 <code>overkazaf/re-agent</code>（<span style="color:#fbbf24">24,229 行 Go · 1 个依赖</span>静态单二进制）。<br>
+      <b style="color:#fb7185">利益冲突先说清楚：本讲主讲人就是 re-agent 的作者</b> —— 全程只读 <code>926e615</code> 源码，先拆自己的台，再聊剩下的 4 条真差异。<br>
+      不跑二进制、不联网、不演示，<b style="color:#e2e8f0">整场 0 性能数字、0 成功率数字</b>。
     </div>
-    <div class="cover-meta">
-      <div><b>主张</b><br>通用层已开源，差异化在你敢焊死哪些领域约束</div>
-      <div><b>样本</b><br>overkazaf/re-agent · Go 单静态二进制 · 本地静态取证</div>
-      <div><b>落点</b><br>「只是配置」与「结构性」两栏分清楚</div>
+    <div class="cover-meta" style="max-width:980px">
+      <div><b>四段结构</b><br>01 立项与取舍 → 02 内核与防拒答 → 03 逆向工作流 → 04 拆台、审计与收口</div>
+      <div><b>核查样本</b><br><code>overkazaf/re-agent</code> · HEAD <code>926e615</code>（2026-07-31）</div>
+      <div><b>三条规矩</b><br>讲优点同页写代价 · 对比先拆自家台 · 规划严分明写与推断</div>
     </div>
   </div>
   <div class="s-foot">
-    <span class="src">取证基线 · <b>926e615</b> · 2026-07-31 · 全程只读代码，不执行二进制　|　<b style="color:#94a3b8">Discord</b> discord.gg/vrjd7wQ8 · <b style="color:#94a3b8">小红书</b> 科学防抖大队长 · <b style="color:#94a3b8">仓库</b> github.com/overkazaf/share-slides</span>
+    <span class="src">取证基线 · <b>926e615</b>（2026-07-31）· 全程只读源码，不执行二进制　|　<b style="color:#94a3b8">Discord</b> discord.gg/vrjd7wQ8 · <b style="color:#94a3b8">小红书</b> 科学防抖大队长 · <b style="color:#94a3b8">仓库</b> github.com/overkazaf/share-slides</span>
     <span class="spacer"></span>
     <span class="pg"></span>
   </div>

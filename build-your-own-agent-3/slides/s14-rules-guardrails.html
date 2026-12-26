@@ -1,0 +1,68 @@
+<section class="slide" data-ch="04 规则、评测与取舍" data-title="提示词管不住模型：规则分三桶省预算，309 次 Stop 逼出代码硬闸">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 规模与自举</span><span class="arr">→</span>
+      <span class="step">02 内核与容错</span><span class="arr">→</span>
+      <span class="step">03 Rust 同进程账单</span><span class="arr">→</span>
+      <span class="step on emerald">04 规则、评测与取舍</span>
+    </div>
+    <h1 class="s-title">提示词管不住模型：规则分三桶省预算，<span class="hl-r">309 次 Stop</span> 逼出代码硬闸</h1>
+  </div>
+
+  <div class="s-body">
+    <div class="cols c64">
+      <div class="figure">
+        <svg viewBox="0 0 650 365" xmlns="http://www.w3.org/2000/svg">
+          <text x="16" y="22" fill="#34d399" font-size="12" font-weight="700">27 条内置规则按 YAML 头分流</text>
+
+          <rect x="16" y="38" width="618" height="98" rx="7" fill="rgba(76,29,149,.28)" stroke="#a78bfa" stroke-width="1.4"/>
+          <text x="32" y="64" fill="#a78bfa" font-size="13" font-weight="700">TTSR 流式匹配</text>
+          <text x="32" y="88" fill="#e2e8f0" font-size="11.5">撞违规词回滚重跑，有 #4245 O(n²) 开销</text>
+          <text x="32" y="112" fill="#fbbf24" font-size="11">内置 27 条全关打断 (interruptMode:never)</text>
+          <rect x="496" y="52" width="122" height="68" rx="6" fill="rgba(2,6,23,.75)" stroke="#a78bfa" stroke-width="1.2"/>
+          <text x="557" y="92" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">0 tok</text>
+
+          <rect x="16" y="152" width="618" height="90" rx="7" fill="rgba(8,51,68,.32)" stroke="#22d3ee" stroke-width="1.3"/>
+          <text x="32" y="180" fill="#22d3ee" font-size="13" font-weight="700">rulebook 按需手册</text>
+          <text x="32" y="206" fill="#e2e8f0" font-size="11.5">只占 1 行，按需读 rule://</text>
+          <rect x="496" y="163" width="122" height="68" rx="6" fill="rgba(2,6,23,.75)" stroke="#22d3ee" stroke-width="1.2"/>
+          <text x="557" y="203" fill="#22d3ee" font-size="16" font-weight="700" text-anchor="middle">占 1 行</text>
+
+          <rect x="16" y="258" width="618" height="90" rx="7" fill="rgba(120,53,15,.28)" stroke="#fbbf24" stroke-width="1.3"/>
+          <text x="32" y="286" fill="#fbbf24" font-size="13" font-weight="700">always-apply 常驻</text>
+          <text x="32" y="312" fill="#e2e8f0" font-size="11.5">每轮付全文开销，限极少底线</text>
+          <rect x="496" y="269" width="122" height="68" rx="6" fill="rgba(2,6,23,.75)" stroke="#fbbf24" stroke-width="1.2"/>
+          <text x="557" y="309" fill="#fbbf24" font-size="16" font-weight="700" text-anchor="middle">占全文</text>
+        </svg>
+      </div>
+
+      <div class="stack">
+        <div class="focus-card rose" style="flex:1">
+          <div class="fc-num">309 次 advise / 114 次 "Stop."</div>
+          <div class="fc-title">事故 #3520：拦截得瞒着模型</div>
+          <div class="fc-desc">
+            后台 <code>advisor</code>（高价 <code>slow</code> 链）刷屏 → 加上 5 道代码闸门，被拦时<strong>假回 <code>"Recorded."</code></strong>（明拒会改词 <code>"Halt."</code> 绕过）。
+          </div>
+        </div>
+        <div class="focus-card violet" style="flex:1">
+          <div class="fc-num">10,000 行硬扫</div>
+          <div class="fc-title">mnemopi 默认关闭</div>
+          <div class="fc-desc">
+            SQLite 存 JSON 向量无索引，硬扫 <code>10,000 行</code> + <code>24h</code> 硬删。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge">
+      <span class="b-tag">往下问</span>
+      <span>运行时靠代码闸门管住模型，那机器人每天提代码时，怎么防止代码库慢慢腐烂？</span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src"><b>docs/rulebook-matching-pipeline.md:187 · ttsr-coordinator.ts:399（#4245）· advisor/emission-guard.ts:1-22（#3520）· vector-index.ts:43</b></span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

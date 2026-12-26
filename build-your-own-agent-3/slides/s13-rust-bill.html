@@ -1,0 +1,78 @@
+<section class="slide" data-ch="03 Rust 同进程账单" data-title="基准与三笔硬账：小批量上 Rust 反慢 0.86×，安装包涨到 285 MB">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 规模与自举</span><span class="arr">→</span>
+      <span class="step">02 内核与容错</span><span class="arr">→</span>
+      <span class="step on amber">03 Rust 同进程账单</span><span class="arr">→</span>
+      <span class="step">04 规则、评测与取舍</span>
+    </div>
+    <h1 class="s-title">基准与三笔硬账：小批量上 Rust <span class="hl-r">反慢 0.86×</span>，安装包涨到 <span class="hl-a">285 MB</span></h1>
+  </div>
+
+  <div class="s-body">
+    <div class="cols">
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="card-head">
+            <span class="card-dot amber"></span>
+            <h3>唯一入库向量核基准（含 N-API 跨界）</h3>
+          </div>
+          <table class="t compact">
+            <thead>
+              <tr><th>算子</th><th>TS → Rust</th><th>加速</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-hl-rose">
+                <td class="k"><code>cosineSimilarityPairs (n=10)</code></td>
+                <td class="k">26.4→30.7µs</td>
+                <td><span class="tag rose">0.86× 更慢</span></td>
+              </tr>
+              <tr>
+                <td><code>cosinePairs (n=1000)</code></td>
+                <td>446→180ms</td>
+                <td>2.48×</td>
+              </tr>
+              <tr>
+                <td><code>searchVector (n=10k)</code></td>
+                <td>5.56→3.44ms</td>
+                <td>1.62×</td>
+              </tr>
+              <tr class="row-hl-emerald">
+                <td class="k"><code>mmrRerank (n=1000)</code></td>
+                <td class="k">103.5→3.43ms</td>
+                <td><span class="tag emerald">30.18×</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="codebox"><span class="er">"If native is slower, do not switch callsites."</span></div>
+      </div>
+
+      <div class="stack">
+        <div class="focus-card rose" style="flex:1">
+          <div class="fc-num">111 KB → 285.2 MB</div>
+          <div class="fc-desc">核心包 <code>111KB</code>，平台二进制包升至 <code>138–285.2MB</code>。</div>
+        </div>
+        <div class="focus-card amber" style="flex:1">
+          <div class="fc-num">~40 分钟冷构建</div>
+          <div class="fc-desc">Bazel+Zig 跨编 8 目标，Win 需 <code>3GB</code> SDK。</div>
+        </div>
+        <div class="focus-card violet" style="flex:1">
+          <div class="fc-num">0 单测底层盲区</div>
+          <div class="fc-desc"><code>overlayfs/clonefile/ProjFS</code> 0 测；<code>pi-iso</code> 仅 CoW 非安全沙箱。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge emerald">
+      <span class="b-tag">下一章</span>
+      <span>Rust 重资产不是谁都养得起，那在管模型与工程习惯上，有哪些零成本能用的做法？</span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src"><b>packages/mnemopi/bench/native-vectors.bench.json · docs/porting-to-natives.md:173</b> · npm v17.2.3 unpackedSize 实查 [A]</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

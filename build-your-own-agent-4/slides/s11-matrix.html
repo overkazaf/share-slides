@@ -1,0 +1,36 @@
+<section class="slide" data-ch="04 拆台、审计与收口" data-title="三方实测横比：1 个依赖是长处，零重试与 0.17× 测试是短板">
+  <div class="s-head" style="margin-bottom:8px">
+    <div class="nav-rail"><span class="step">01 立项与取舍</span><span class="arr">→</span><span class="step">02 内核与防拒答</span><span class="arr">→</span><span class="step">03 逆向工作流</span><span class="arr">→</span><span class="step on rose">04 拆台、审计与收口</span></div>
+    <h1 class="s-title">三方横比：<span class="hl">1 个依赖</span>是长处，<span class="hl-r">零重试与 0.17× 测试</span>是短板</h1>
+  </div>
+
+  <div class="s-body" style="gap:8px">
+    <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+      <div class="kpi cyan" style="padding:6px 11px"><div class="v" style="font-size:18px">1 : 27 : 664+912</div><div class="d">外部依赖</div></div>
+      <div class="kpi rose" style="padding:6px 11px"><div class="v" style="font-size:18px">0.17× : 0.885× : 0.74×</div><div class="d">测试比</div></div>
+      <div class="kpi amber" style="padding:6px 11px"><div class="v" style="font-size:18px">0 : 3层 : maxRetries=10</div><div class="d">重试（omp 1,787行）</div></div>
+    </div>
+
+    <div class="figure" style="padding:5px 10px; flex:none">
+      <table class="t micro">
+        <thead><tr><th style="width:16%">维度</th><th style="width:29%; color:#fbbf24">re-agent (926e615)</th><th style="width:25%; color:#34d399">pi</th><th style="width:30%; color:#fb7185">oh-my-pi</th></tr></thead>
+        <tbody>
+          <tr><td class="k">语言/源码</td><td>Go4平台 · 20,672 (18.4%/2.9%)</td><td>TS · 112,232</td><td>TS+Rust+Py · 723.9k+83.4k+83.4k</td></tr>
+          <tr><td class="k">循环/上限</td><td>for 241行 · <strong style="color:#fb7185">默认8轮</strong></td><td>双while 无上限</td><td>双while 2,869行 无上限</td></tr>
+          <tr><td class="k">分工/后端</td><td>双厂商 · 5后端</td><td>单模型 · 38→10</td><td><strong>10角色</strong> · 63家4,106条</td></tr>
+          <tr><td class="k">压缩/基线</td><td>机械0tok / ≈2,850tok</td><td>摘要 / 630tok</td><td>PNG / ≈4,900+69片</td></tr>
+          <tr><td class="k">会话/扩展</td><td><strong style="color:#fb7185">线性JSONL</strong> / 1接口8回调</td><td>树 / 33钩子</td><td>树5回退 / 25+39钩子</td></tr>
+          <tr><td class="k">工具/权限</td><td>24(7专用) tier×mode</td><td>7开4 无权限</td><td>29+2(xd://15)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bridge"><span class="b-tag">先拆台</span><span>数据摆完了，按开场约定的顺序：先拆自己的台，把水分挤掉。</span></div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">re-agent <b>926e615</b> 实测 · pi/omp 复用第二、三讲实测 · 三家 git 历史口径不一（压平 24 条 vs 浅克隆 vs <code>--depth 200</code>）故不列 commit 数 · R04 §1</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

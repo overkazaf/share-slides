@@ -1,0 +1,96 @@
+<section class="slide" data-ch="02 内核与容错" data-title="缩微胶片实算：Claude 上几乎不省（1.05×），真作用是爆窗本地恢复">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 规模与自举</span><span class="arr">→</span>
+      <span class="step on violet">02 内核与容错</span><span class="arr">→</span>
+      <span class="step">03 Rust 同进程账单</span><span class="arr">→</span>
+      <span class="step">04 规则、评测与取舍</span>
+    </div>
+    <h1 class="s-title">缩微胶片实算：Claude 上<span class="hl-r">几乎不省（1.05×）</span>，真作用是<span class="hl-v">爆窗本地恢复</span></h1>
+  </div>
+
+  <div class="s-body">
+    <div class="figure" style="flex:none;height:78px;padding:8px 12px">
+      <svg viewBox="0 0 1120 60" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="sc-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#a78bfa"/>
+          </marker>
+        </defs>
+        <rect x="6" y="8" width="218" height="44" rx="6" fill="rgba(30,41,59,.7)" stroke="#475569" stroke-width="1.2"/>
+        <text x="115" y="35" fill="#a78bfa" font-size="12.5" font-weight="700" text-anchor="middle">① 脱敏删思考块</text>
+        <path d="M 228 30 L 250 30" fill="none" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#sc-a)"/>
+
+        <rect x="256" y="8" width="246" height="44" rx="6" fill="rgba(30,41,59,.7)" stroke="#475569" stroke-width="1.2"/>
+        <text x="379" y="35" fill="#a78bfa" font-size="12.5" font-weight="700" text-anchor="middle">② 首尾留原文中段压图</text>
+        <path d="M 506 30 L 528 30" fill="none" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#sc-a)"/>
+
+        <rect x="534" y="8" width="356" height="44" rx="6" fill="rgba(76,29,149,.32)" stroke="#a78bfa" stroke-width="1.3"/>
+        <text x="712" y="35" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">③ Rust 点阵字渲 PNG（3MB 限 17 帧，每轮重附计费）</text>
+        <path d="M 894 30 L 916 30" fill="none" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#sc-a)"/>
+
+        <rect x="922" y="8" width="192" height="44" rx="6" fill="rgba(6,78,59,.3)" stroke="#34d399" stroke-width="1.3"/>
+        <text x="1018" y="35" fill="#34d399" font-size="12.5" font-weight="700" text-anchor="middle">④ 视觉 OCR</text>
+      </svg>
+    </div>
+
+    <div class="cols c64">
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="card-head">
+            <span class="card-dot violet"></span>
+            <h3>对照纯文本 4.00 chars/tok</h3>
+            <span class="card-num"><span class="badge-b">[B] 公式手算</span></span>
+          </div>
+          <table class="t compact">
+            <tbody>
+              <tr class="row-hl-violet">
+                <td class="k">Gemini 3.x</td>
+                <td style="width:42%"><div class="bar-track"><div class="bar-fill violet" style="width:100%"></div></div></td>
+                <td class="k">21.26 (×5.3)</td>
+              </tr>
+              <tr>
+                <td>Kimi / GLM</td>
+                <td><div class="bar-track"><div class="bar-fill cyan" style="width:31%"></div></div></td>
+                <td>6.66</td>
+              </tr>
+              <tr>
+                <td>GPT</td>
+                <td><div class="bar-track"><div class="bar-fill" style="width:23%"></div></div></td>
+                <td>4.83</td>
+              </tr>
+              <tr class="row-hl-rose">
+                <td class="k">Claude 4.7+</td>
+                <td><div class="bar-track"><div class="bar-fill rose" style="width:20%"></div></div></td>
+                <td class="k"><span class="tag rose">4.20 (×1.05 几乎不省)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="color:#fbbf24">基线换 3.5 上浮 5–25%；无 bun 未实跑 <span class="badge-b">[B]</span>。</p>
+      </div>
+
+      <div class="stack">
+        <div class="focus-card rose" style="flex:1">
+          <div class="fc-title">为何主动砍 ÷7.8 密度 <span class="badge-b">[B] 注释引用</span></div>
+          <div class="fc-desc">旧 <code>165k字/帧</code> 字小过 <code>16px</code> 模型拒答 <code>f1 .351</code> → 退到 <code>13.9k字/帧</code>（单帧降 <code>11.9×</code>）换回 <strong><code>f1 .806</code></strong>。</div>
+        </div>
+        <div class="focus-card emerald" style="flex:1">
+          <div class="fc-title">真作用：100% 满窗死锁时本地压缩</div>
+          <div class="fc-desc">上下文满到<strong>发不出摘要请求</strong>时，本地毫秒级压图恢复会话，且零摘要幻觉。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge">
+      <span class="b-tag">往下问</span>
+      <span>旧历史保住了，但模型改代码常凭记忆乱填行号，<code>hashline</code> 靠什么拦住它？</span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src"><b>packages/snapcompact/src/snapcompact.ts:17-33,234-247,255-273,776,1188,1411-1419,1461,1758 · pi-natives/src/snapcompact.rs</b></span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

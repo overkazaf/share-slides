@@ -1,0 +1,51 @@
+<section class="slide" data-ch="02 内核与防拒答" data-title="上下文三道关：24k 入口截断、48k 每轮瘦身、手动摘要兜底">
+  <div class="s-head" style="margin-bottom:10px">
+    <div class="nav-rail"><span class="step">01 立项与取舍</span><span class="arr">→</span><span class="step on emerald">02 内核与防拒答</span><span class="arr">→</span><span class="step">03 逆向工作流</span><span class="arr">→</span><span class="step">04 拆台、审计与收口</span></div>
+    <h1 class="s-title">上下文三道关：<span class="hl">24k 入口硬截</span> → <span class="hl-v">48k 每轮瘦身</span> → 手动摘要</h1>
+  </div>
+
+  <div class="s-body" style="gap:10px">
+    <div class="figure" style="padding:10px 14px; flex:1">
+      <svg viewBox="0 0 1120 218" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="cx-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#94a3b8"/></marker></defs>
+
+        <rect x="10" y="14" width="336" height="186" rx="8" fill="rgba(251,146,60,.22)" stroke="#fb923c" stroke-width="1.5"/>
+        <text x="26" y="44" fill="#fb923c" font-size="13.5" font-weight="700">第 1 关 · 入口硬截（最管用）</text>
+        <text x="26" y="76" fill="#ffffff" font-size="18" font-weight="700">24,000 字符上限</text>
+        <text x="26" y="108" fill="#e2e8f0" font-size="12">▸ 头 60% + 尾 40% 切片</text>
+        <text x="26" y="136" fill="#cbd5e1" font-size="12">▸ 全文写进 artifacts/ 按需再读</text>
+
+        <path d="M 352 107 L 384 107" stroke="#94a3b8" stroke-width="2" marker-end="url(#cx-a)"/>
+
+        <rect x="392" y="14" width="376" height="186" rx="8" fill="rgba(76,29,149,.28)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="408" y="44" fill="#a78bfa" font-size="13.5" font-weight="700">第 2 关 · 每轮 0 Token 瘦身</text>
+        <text x="408" y="76" fill="#ffffff" font-size="18" font-weight="700">48,000 Token 预算</text>
+        <text x="408" y="106" fill="#e2e8f0" font-size="12">▸ 迁就 64k 模型：先折 &gt;400 字旧结果</text>
+        <text x="408" y="132" fill="#cbd5e1" font-size="12">▸ 再丢最老轮换 marker（计入预算）</text>
+        <text x="408" y="158" fill="#cbd5e1" font-size="11.5">▸ 留最近 8 条+末轮，不拆 call/result</text>
+        <text x="408" y="184" fill="#94a3b8" font-size="11.5">估算：拉丁 4 / 中日韩 1.5 字每 tok +4</text>
+
+        <path d="M 774 107 L 806 107" stroke="#94a3b8" stroke-width="2" marker-end="url(#cx-a)"/>
+
+        <rect x="814" y="14" width="296" height="186" rx="8" fill="rgba(8,51,68,.3)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="830" y="44" fill="#22d3ee" font-size="13.5" font-weight="700">第 3 关 · 手动 /compact</text>
+        <text x="830" y="76" fill="#ffffff" font-size="18" font-weight="700">有损摘要 + JSONL</text>
+        <text x="830" y="108" fill="#e2e8f0" font-size="12">▸ 原始记录留在只追加 JSONL</text>
+        <text x="830" y="136" fill="#34d399" font-size="12">▸ 重开时 repair() 跳坏行修孤儿</text>
+      </svg>
+    </div>
+
+    <div class="focus-card rose" style="flex:none; padding:9px 14px">
+      <div class="fc-title">代价：三道关都在丢信息</div>
+      <div class="fc-desc">没建索引，切掉的中段和折起来的旧输出模型看不见，找两小时前的线索得人自己翻 <code>artifacts/</code>。</div>
+    </div>
+
+    <div class="bridge violet"><span class="b-tag">下一章</span><span>内核搭完，日常逆向头 20 分钟不用大模型，有哪些趁手的本地命令？</span></div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">基线 <b>926e615</b> · <code>internal/tools/output.go:3-7</code> · <code>internal/core/{compaction.go,session.go,agentloop.go:138-184}</code> · R02 §6</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

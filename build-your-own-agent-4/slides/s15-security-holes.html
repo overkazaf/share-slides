@@ -1,0 +1,31 @@
+<section class="slide" data-ch="04 拆台、审计与收口" data-title="安全自查：审批闸有 7 个真漏洞，唯一封死的是 14 项只读白名单">
+  <div class="s-head" style="margin-bottom:9px">
+    <div class="nav-rail"><span class="step">01 立项与取舍</span><span class="arr">→</span><span class="step">02 内核与防拒答</span><span class="arr">→</span><span class="step">03 逆向工作流</span><span class="arr">→</span><span class="step on rose">04 拆台、审计与收口</span></div>
+    <h1 class="s-title">安全自查：审批闸有 <span class="hl-r">7 个真漏洞</span>，真正封死的只有 <span class="hl-e">14 项只读表</span></h1>
+  </div>
+
+  <div class="s-body" style="gap:9px">
+    <div class="figure" style="padding:6px 12px; flex:none">
+      <table class="t compact">
+        <thead><tr><th style="width:8%">#</th><th style="width:31%">漏洞</th><th style="width:61%">926e615 代码情况</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag rose">1</span></td><td class="k">默认 <code>safe</code> 跟 <code>yolo</code> 一样</td><td><code>AutoApproves</code> 不看 <code>tier</code> 全自动放行</td></tr>
+          <tr><td><span class="tag rose">2</span></td><td class="k"><code>run_command</code> 直接跑 <code>bash -c</code></td><td>没做沙箱，<code>python3 -c</code> 能直接绕过读写和禁网开关</td></tr>
+          <tr><td><span class="tag rose">3</span></td><td class="k"><code>ResolveInside</code> 不解软链接</td><td><code>util.go:112</code> 只做 <code>Clean</code> 比对（<code>EvalSymlinks</code> 只在 <code>assets.go:52</code>），0 测试</td></tr>
+          <tr><td><span class="tag amber">4</span></td><td class="k"><code>reverse_toolkit</code> 漏填 Concerns</td><td><code>:838</code> 漏传，导致 <strong><code>frida</code></strong> 在禁网时照常起进程</td></tr>
+          <tr><td><span class="tag amber">5</span></td><td class="k">两处写盘没过 <code>--write</code></td><td><code>artifacts/</code> 与 <code>retool</code> 输出直接写盘</td></tr>
+          <tr><td><span class="tag amber">6</span></td><td class="k"><code>!cd</code> 会改掉工作目录</td><td>交互 <code>!cd</code> 改掉当前目录，带偏后面的相对路径</td></tr>
+          <tr><td><span class="tag orange">7</span></td><td class="k">读盘越界 + 死代码</td><td><code>knowledge/skills</code> 没查目录包含；<code>security.ValidateCommand</code> 0 调用死代码</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bridge"><span class="b-tag">往下问</span><span>现在真封死的只有 caveman 14 只读表和 Codex 自带沙箱；那后面仓库明写要补什么、我推断缺什么？</span></div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">基线 <b>926e615</b> · <code>internal/security/{approval.go,policy.go}</code> · <code>util/util.go:112</code> · <code>assets.go:52</code> · <code>retool.go:838</code> · <code>delegate.go:145</code> · R06 §1</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

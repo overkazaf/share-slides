@@ -1,0 +1,83 @@
+<section class="slide" data-ch="01 代码分布" data-title="仓库里有两套总控：线上跑 AgentSession，新版 AgentHarness 还没接上">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step on">01 代码分布</span><span class="arr">→</span>
+      <span class="step">02 主循环与容错</span><span class="arr">→</span>
+      <span class="step">03 会话与上下文</span><span class="arr">→</span>
+      <span class="step">04 工具与外围</span>
+    </div>
+    <h1 class="s-title">仓库里有两套总控：线上跑 <span class="hl">AgentSession</span>，新版 <span class="hl-v">AgentHarness</span> 还没启用</h1>
+  </div>
+
+  <div class="s-body">
+    <div class="cols c46">
+      <div class="figure">
+        <svg viewBox="0 0 440 350" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="tl-c" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#22d3ee"/></marker>
+            <marker id="tl-v" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a78bfa"/></marker>
+          </defs>
+
+          <rect x="14" y="14" width="196" height="68" rx="8" fill="rgba(8,51,68,.5)" stroke="#22d3ee" stroke-width="1.8"/>
+          <text x="112" y="40" fill="#22d3ee" font-size="13" font-weight="700" text-anchor="middle">AgentSession (:303)</text>
+          <text x="112" y="62" fill="#34d399" font-size="11.5" font-weight="700" text-anchor="middle">3,030 行 · 线上在跑</text>
+
+          <path d="M 112 82 L 112 124" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#tl-c)"/>
+
+          <rect x="14" y="130" width="196" height="54" rx="8" fill="rgba(6,78,59,.38)" stroke="#34d399" stroke-width="1.5"/>
+          <text x="112" y="162" fill="#34d399" font-size="12.5" font-weight="700" text-anchor="middle">Agent (:171) → :403</text>
+
+          <path d="M 112 184 L 188 252" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#tl-c)"/>
+
+          <rect x="230" y="14" width="196" height="68" rx="8" fill="rgba(76,29,149,.35)" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="5,3"/>
+          <text x="328" y="40" fill="#a78bfa" font-size="13" font-weight="700" text-anchor="middle">AgentHarness (:173)</text>
+          <text x="328" y="62" fill="#fb7185" font-size="11.5" font-weight="700" text-anchor="middle">1,013 行 · 0 处生产调用</text>
+
+          <rect x="230" y="130" width="196" height="54" rx="8" fill="rgba(30,41,59,.5)" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="328" y="162" fill="#94a3b8" font-size="12" font-weight="600" text-anchor="middle">:658 直接往下调</text>
+
+          <path d="M 328 82 L 328 128" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <path d="M 328 184 L 252 252" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#tl-v)"/>
+
+          <rect x="34" y="258" width="372" height="76" rx="9" fill="rgba(6,78,59,.52)" stroke="#34d399" stroke-width="2.2"/>
+          <text x="220" y="290" fill="#34d399" font-size="15" font-weight="700" text-anchor="middle">runAgentLoop()</text>
+          <text x="220" y="316" fill="#e2e8f0" font-size="12" text-anchor="middle">agent-loop.ts:95</text>
+        </svg>
+      </div>
+
+      <div class="stack">
+        <div class="card" style="padding:8px 12px">
+          <table class="t compact">
+            <thead>
+              <tr><th style="width:52px">对比</th><th>线上 <code>AgentSession</code></th><th>2.0 <code>AgentHarness</code></th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="k">落盘</td><td>同步写 JSONL</td><td>异步 3 种后端</td></tr>
+              <tr><td class="k">工具</td><td>7 工具直接传 <code>cwd</code></td><td>固定 4 工具抽象环境</td></tr>
+              <tr><td class="k">扩展</td><td><code>33</code> 个钩子</td><td><code>22</code> 个事件</td></tr>
+              <tr><td class="k">错误</td><td>裸 <code>Error</code> + 自动重试</td><td><code>9</code> 种错误码</td></tr>
+              <tr><td class="k">压缩</td><td>满窗自动压并续跑</td><td>只能空闲时手动调</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="focus-card rose" style="flex:1">
+          <div class="fc-num">复核更正 ①</div>
+          <div class="fc-title">new AgentHarness( 在 src 里一次都没出现</div>
+          <div class="fc-desc"><code>evals</code> 用的也是 <code>AgentSession</code>；设计稿 <code>4,217行</code>是代码量的 <code>3.5×</code>。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge emerald">
+      <span class="b-tag">进第二段</span>
+      <span>不管新旧哪套总控，底下调的都是同一个 <code>runAgentLoop</code> —— <b>拆开看看这个循环怎么写。</b></span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src"><b>coding-agent/.../agent-session.ts:303</b> · <b>agent/src/harness/agent-harness.ts:173</b> · <b>agent-loop.ts:95</b> · <b>583f153</b> · <b>research/P03</b></span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

@@ -1,46 +1,52 @@
-<section class="slide" data-ch="开篇" data-title="上一讲的三处更正：先认错，再讲课">
+<section class="slide" data-ch="01 规模与自举" data-title="先认错再开讲：全史复核更正前讲三处偏差">
   <div class="s-head">
-    <div class="s-kicker"><span class="dot rose"></span>更正 · ERRATA</div>
-    <h1 class="s-title">上一讲讲 omp 那一页，<span class="hl-r">错了三处</span></h1>
-    <div class="s-sub">这次是把仓库整个 clone 下来重查的。<b style="color:#e2e8f0">错在哪、为什么会错，都写清楚。</b></div>
+    <div class="nav-rail">
+      <span class="step on">01 规模与自举</span><span class="arr">→</span>
+      <span class="step">02 内核与容错</span><span class="arr">→</span>
+      <span class="step">03 Rust 同进程账单</span><span class="arr">→</span>
+      <span class="step">04 规则、评测与取舍</span>
+    </div>
+    <h1 class="s-title">先认错再开讲：<code>16,613</code> 提交全史复核，更正前讲<span class="hl-r">三处偏差</span></h1>
   </div>
 
-  <div class="s-body center">
-    <div class="cards c3">
-      <div class="card rose">
-        <div class="card-head"><span class="card-dot rose"></span><h3>① FORK.md 的归属</h3><span class="card-num">最严重</span></div>
-        <ul>
-          <li><strong>上一讲说</strong>：omp 最该抄的是它的 <em>FORK.md</em> tier 成本模型，页脚标了 <em>oh-my-pi/FORK.md</em></li>
-          <li><strong>实情</strong>：该文件<strong>从未存在于 can1357/oh-my-pi</strong>。全史 16,613 commit，<em>git log --all -- FORK.md</em> 零命中</li>
-          <li>那份 tier 模型出自某个<strong>私有下游 fork</strong> 自己写的维护手册，被我张冠李戴</li>
-          <li class="note">tier 模型本身依然成立 —— 但它不是 omp 的东西，本讲按「某下游 fork 的做法」重新归属</li>
-        </ul>
+  <div class="s-body">
+    <div class="cards c3" style="flex:1">
+      <div class="focus-card rose" style="padding:20px">
+        <div class="fc-num">0 Hits</div>
+        <div class="fc-title" style="margin-top:10px">① FORK.md 归属搞错了</div>
+        <div class="fc-desc" style="margin-top:10px">
+          <code>can1357/oh-my-pi</code> 全史 <code>16,613</code> commit 查 <code>FORK.md</code> 为零命中 <span class="badge-a">[A]</span>。<br><br>
+          Tier 成本分级出自某<strong>下游私有 fork</strong> 的维护文档（方法仍适用，但作者不是 Can Bölük）。
+        </div>
       </div>
 
-      <div class="card amber">
-        <div class="card-head"><span class="card-dot amber"></span><h3>② 「画成点阵图」</h3><span class="card-num">措辞误导</span></div>
-        <ul>
-          <li><strong>上一讲说</strong>：snapcompact 把旧记录<em>画成点阵图</em>，零 LLM 调用</li>
-          <li><strong>实情</strong>：方向对，但不是信息可视化，是<strong>缩微胶片</strong> —— 文本用点阵字体印成 PNG，vision 模型 <strong>OCR 读回</strong></li>
-          <li>「零 LLM 调用」也要限定：是零<strong>额外</strong>调用，帧此后每轮重附，按 vision token 计费</li>
-          <li class="note">这个区别不是抠字眼 —— 它决定了压缩率怎么算，见 CH3</li>
-        </ul>
+      <div class="focus-card amber" style="padding:20px">
+        <div class="fc-num">PNG + OCR</div>
+        <div class="fc-title" style="margin-top:10px">② snapcompact 是缩微胶片</div>
+        <div class="fc-desc" style="margin-top:10px">
+          不是画可视化图表，而是用<strong>点阵字把旧对话排成 PNG</strong>，交由视觉模型 OCR 读回 <span class="badge-a">[A]</span>。<br><br>
+          压缩当轮零额外请求，但后续<strong>每轮重附图片都要算图片 Token</strong>。
+        </div>
       </div>
 
-      <div class="card violet">
-        <div class="card-head"><span class="card-dot violet"></span><h3>③ BM25 工具发现</h3><span class="card-num">已过时</span></div>
-        <ul>
-          <li><strong>上一讲说</strong>：默认只给 6 个必备工具，其余模型自己 <em>BM25</em> 搜出来</li>
-          <li><strong>实情</strong>：该机制<strong>已被删除</strong>，CHANGELOG 有明确删除记录，改为 <em>xd://</em> 虚拟设备挂载</li>
-          <li>写上一讲时依据的是 v16.3.12 的旧笔记；omp <strong>2.4 天一个版本号</strong>，讲快速演进的项目，取证日期必须和结论绑在一起</li>
-          <li class="note">本讲每页页脚都标了取证基准 HEAD，就是为了防这种事</li>
-        </ul>
+      <div class="focus-card violet" style="padding:20px">
+        <div class="fc-num">2.4 天 / 版</div>
+        <div class="fc-title" style="margin-top:10px">③ BM25 工具检索已删</div>
+        <div class="fc-desc" style="margin-top:10px">
+          前讲依据 <code>v16.3.12</code> 旧笔记；现 <code>BM25</code> 已删除，改走 <code>xd://</code> 虚拟路径按需挂载 <span class="badge-a">[A]</span>。<br><br>
+          高频发版项目<strong>不锁死 commit 结论很快过期</strong>。
+        </div>
       </div>
+    </div>
+
+    <div class="bridge">
+      <span class="b-tag">往下问</span>
+      <span>基准锁死在 <code>09a7c8656</code> 之后，同日实测对比，它比上游 <code>pi</code> 到底多了多少代码？</span>
     </div>
   </div>
 
   <div class="s-foot">
-    <span class="src">复核基准 · <b>can1357/oh-my-pi HEAD 09a7c865</b>（2026-08-01，unshallow 全史）· 上一讲 P23</span>
+    <span class="src">复核基准 · <b>can1357/oh-my-pi HEAD 09a7c8656</b>（2026-08-01，unshallow 全史 16,613 commit）· 对照第一讲 P23 · R01 §4 / R03 §1</span>
     <span class="spacer"></span>
     <span class="pg"></span>
   </div>

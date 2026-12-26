@@ -1,0 +1,87 @@
+<section class="slide" data-ch="03 会话与上下文" data-title="会话树与落盘：靠一个 parentId 分叉，坚持同步追加写">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 代码分布</span><span class="arr">→</span>
+      <span class="step">02 主循环与容错</span><span class="arr">→</span>
+      <span class="step on violet">03 会话与上下文</span><span class="arr">→</span>
+      <span class="step">04 工具与外围</span>
+    </div>
+    <h1 class="s-title">会话树与落盘：靠一个 <span class="hl-v">parentId</span> 分叉，坚持同步追加写</h1>
+  </div>
+
+  <div class="s-body">
+    <div class="cols c64">
+      <div class="figure">
+        <svg viewBox="0 0 650 340" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="tr-s" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#64748b"/></marker>
+            <marker id="tr-g" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#34d399"/></marker>
+          </defs>
+
+          <rect x="14" y="10" width="622" height="54" rx="7" fill="rgba(15,23,42,.85)" stroke="#a78bfa" stroke-width="1.4"/>
+          <text x="28" y="32" fill="#a78bfa" font-size="12" font-weight="700">4 字段基类: type / id(8位hex) / parentId / timestamp（无 children）</text>
+          <text x="28" y="52" fill="#cbd5e1" font-size="11">只追加 JSONL · 小坑：线上叶子指针只存内存</text>
+
+          <circle cx="48" cy="124" r="16" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+          <text x="48" y="129" fill="#cbd5e1" font-size="11.5" text-anchor="middle">e1</text>
+          <path d="M 64 124 L 110 124" stroke="#64748b" stroke-width="1.5" marker-end="url(#tr-s)"/>
+
+          <circle cx="128" cy="124" r="16" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+          <text x="128" y="129" fill="#cbd5e1" font-size="11.5" text-anchor="middle">e2</text>
+          <path d="M 144 124 L 190 124" stroke="#64748b" stroke-width="1.5" marker-end="url(#tr-s)"/>
+
+          <circle cx="208" cy="124" r="17" fill="rgba(120,53,15,.48)" stroke="#fbbf24" stroke-width="1.8"/>
+          <text x="208" y="129" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">e3</text>
+
+          <path d="M 224 115 L 278 90" stroke="#64748b" stroke-width="1.5" marker-end="url(#tr-s)"/>
+          <circle cx="296" cy="86" r="15" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
+          <text x="296" y="91" fill="#94a3b8" font-size="11" text-anchor="middle">e4</text>
+          <text x="324" y="91" fill="#94a3b8" font-size="11.5">旧分支不动</text>
+
+          <path d="M 224 133 L 278 158" stroke="#34d399" stroke-width="1.8" marker-end="url(#tr-g)"/>
+          <circle cx="296" cy="162" r="16" fill="rgba(6,78,59,.55)" stroke="#34d399" stroke-width="2"/>
+          <text x="296" y="167" fill="#ffffff" font-size="11.5" font-weight="700" text-anchor="middle">e5</text>
+          <text x="324" y="167" fill="#34d399" font-size="11.5" font-weight="700">当前 leafId (parentId=e3)</text>
+
+          <rect x="14" y="196" width="622" height="36" rx="6" fill="rgba(6,78,59,.28)" stroke="#34d399" stroke-width="1.2"/>
+          <text x="28" y="219" fill="#e2e8f0" font-size="12"><tspan fill="#34d399" font-weight="700">① 跳旧节点</tspan> · 3 行挪内存指针，不写盘</text>
+
+          <rect x="14" y="242" width="622" height="36" rx="6" fill="rgba(120,53,15,.28)" stroke="#fbbf24" stroke-width="1.2"/>
+          <text x="28" y="265" fill="#e2e8f0" font-size="12"><tspan fill="#fbbf24" font-weight="700">② 跳节点带摘要</tspan> · 挪指针 + 追加分支摘要</text>
+
+          <rect x="14" y="288" width="622" height="36" rx="6" fill="rgba(136,19,55,.26)" stroke="#fb7185" stroke-width="1.2"/>
+          <text x="28" y="311" fill="#e2e8f0" font-size="12"><tspan fill="#fb7185" font-weight="700">③ fork 另存</tspan> · 新建 JSONL 文件</text>
+        </svg>
+      </div>
+
+      <div class="stack">
+        <div class="focus-card violet" style="flex:1">
+          <div class="fc-num">9 选 4</div>
+          <div class="fc-title">状态记录不进窗口</div>
+          <div class="fc-desc">仅消息/压缩/分支摘要/自定义消息喂模型，换模型等 5 类跳过。</div>
+        </div>
+        <div class="focus-card amber" style="flex:1">
+          <div class="fc-num">40 处同步写</div>
+          <div class="fc-title">先写文件再刷 UI</div>
+          <div class="fc-desc">首条回复前不建空文件；仅 <code>v1→v2</code> 升级重写整份旧文件。</div>
+        </div>
+        <div class="focus-card rose" style="flex:1">
+          <div class="fc-num">SQLite 未启用</div>
+          <div class="fc-title">6 方法接口与 3 套后端</div>
+          <div class="fc-desc">内存<code>130行</code> / 异步JSONL <code>438行</code> / SQLite <code>7表10索引</code>（<b>0 生产调用</b>）。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge">
+      <span class="b-tag">往下看</span>
+      <span>每轮挑 4 类记录发出去 —— <b>还没开聊时，pi 自己先占了多少 Token？</b></span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src"><b>core/session-manager.ts:46 / :334 / :966 / :1018-1034 / :1360-1412</b> · <b>storage/sqlite-node</b> · <b>583f153</b> · <b>research/P04</b></span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+<section class="slide" data-ch="大纲" data-title="这一讲分四段：从代码分布拆到工程配置">
+  <div class="s-head">
+    <div class="s-kicker"><span class="dot cyan"></span>CHAPTER 2 · OUTLINE</div>
+    <h1 class="s-title">这一讲分<span class="hl">四段</span>：从代码分布拆到工程配置</h1>
+  </div>
+
+  <div class="s-body">
+    <div class="outline-flow">
+      <div class="outline-stage cyan">
+        <div class="st-no"><span>01</span><span>P03–04</span></div>
+        <div class="st-title">01 代码分布</div>
+        <div class="st-thesis">11.2 万行代码花在哪了？</div>
+        <ul>
+          <li><b>内核占 9.2%</b>（1 万行）</li>
+          <li><b>八成在外围</b>（界面与多厂商）</li>
+          <li>线上 <code>AgentSession</code> vs 未启用 <code>AgentHarness</code></li>
+        </ul>
+        <div class="st-link">两套总控共用一个主循环 —— 它怎么写？▸</div>
+      </div>
+
+      <div class="outline-stage emerald">
+        <div class="st-no"><span>02</span><span>P05–07</span></div>
+        <div class="st-title">02 主循环与容错</div>
+        <div class="st-thesis">跑一半用户改主意或接口报错怎么办？</div>
+        <ul>
+          <li><b>121 行</b>双层 <code>while</code></li>
+          <li><b>取消和报错</b>都存成普通消息</li>
+          <li>6 行伪代码 vs <code>121+517 行</code>对比</li>
+        </ul>
+        <div class="st-link">每轮吐出的消息怎么存，满了怎么裁？▸</div>
+      </div>
+
+      <div class="outline-stage violet">
+        <div class="st-no"><span>03</span><span>P08–10</span></div>
+        <div class="st-title">03 会话与上下文</div>
+        <div class="st-thesis">不用数据库和分词器怎么管状态？</div>
+        <ul>
+          <li>单字段 <code>parentId</code> JSONL 会话树</li>
+          <li><b>1,311 Token</b> 开局，Skill 不存正文</li>
+          <li>避开 <code>toolResult</code> 的切点压缩</li>
+        </ul>
+        <div class="st-link">窗口省下来了，该给模型配几把工具？▸</div>
+      </div>
+
+      <div class="outline-stage amber">
+        <div class="st-no"><span>04</span><span>P11–15</span></div>
+        <div class="st-title">04 工具与外围</div>
+        <div class="st-thesis">4 把工具怎么写稳，外围在干嘛？</div>
+        <ul>
+          <li><b>4 把工具</b>与两次 <code>indexOf</code></li>
+          <li><b>不写权限弹窗</b>，两趟启动问信任</li>
+          <li>38 家模型层与自绘终端 UI</li>
+          <li><b>12 条</b>好抄的工程做法</li>
+        </ul>
+        <div class="st-link">看完 11 万行 → 下讲看 153 万行 oh-my-pi ▸</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">全讲基于 <b>earendil-works/pi</b> · commit <b>583f153</b>（v0.83.0 · 2026-08-01）· 附 10 份读代码笔记 <b>research/P01–P10</b></span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

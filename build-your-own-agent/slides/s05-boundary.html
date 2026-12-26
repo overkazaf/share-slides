@@ -1,0 +1,86 @@
+<section class="slide" data-ch="01 什么活该用" data-title="适用边界：四格里只有「步骤写不死 + 机器能验错」该用 Agent">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step on">01 什么活该用</span><span class="arr">→</span>
+      <span class="step">02 底座管哪五件事</span><span class="arr">→</span>
+      <span class="step">03 两个开源样本</span><span class="arr">→</span>
+      <span class="step">04 模型账本与起步</span>
+    </div>
+    <h1 class="s-title">适用边界：四格里只有<span class="hl-e">「步骤写不死 + 机器能验错」</span>该用 Agent</h1>
+  </div>
+
+  <div class="s-body">
+    <div class="cols c64">
+      <div class="figure">
+        <svg viewBox="0 0 650 404" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="38" width="296" height="158" fill="rgba(6,78,59,.34)" stroke="#34d399" stroke-width="2.4"/>
+          <rect x="324" y="38" width="298" height="158" fill="rgba(8,51,68,.24)" stroke="#1e293b" stroke-width="1.2"/>
+          <rect x="28" y="196" width="296" height="158" fill="rgba(136,19,55,.28)" stroke="#1e293b" stroke-width="1.2"/>
+          <rect x="324" y="196" width="298" height="158" fill="rgba(30,41,59,.4)" stroke="#1e293b" stroke-width="1.2"/>
+
+          <text x="28" y="24" fill="#34d399" font-size="12" font-weight="700">↑ 机器能自动验错</text>
+          <text x="28" y="376" fill="#fb7185" font-size="12" font-weight="700">↓ 机器验不了对错</text>
+          <text x="28" y="396" fill="#94a3b8" font-size="11">← 步骤写不死</text>
+          <text x="622" y="396" fill="#94a3b8" font-size="11" text-anchor="end">步骤能写死 →</text>
+
+          <text x="48" y="74" fill="#34d399" font-size="16" font-weight="700">★ 该用 Agent</text>
+          <text x="48" y="104" fill="#fff" font-size="13" font-weight="600">编程 / 排障 / 逆向</text>
+          <text x="48" y="132" fill="#cbd5e1" font-size="12">看报错走一步看一步</text>
+          <text x="48" y="156" fill="#6ee7b7" font-size="12">沙箱内可随时回滚</text>
+
+          <text x="344" y="74" fill="#22d3ee" font-size="16" font-weight="700">用 Workflow</text>
+          <text x="344" y="104" fill="#fff" font-size="13" font-weight="600">批量提取 / 打标</text>
+          <text x="344" y="132" fill="#cbd5e1" font-size="12">工序固定仅需填词</text>
+          <text x="344" y="156" fill="#67e8f9" font-size="12">硬套循环又贵又慢</text>
+
+          <text x="48" y="232" fill="#fb7185" font-size="16" font-weight="700">⚠ 别放全自动</text>
+          <text x="48" y="262" fill="#fff" font-size="13" font-weight="600">方案取舍 / 背锅决策</text>
+          <text x="48" y="290" fill="#cbd5e1" font-size="12">没客观判卷越转越偏</text>
+          <text x="48" y="314" fill="#fda4af" font-size="12">给备选即停，人拍板</text>
+
+          <text x="344" y="232" fill="#94a3b8" font-size="16" font-weight="700">写普通代码</text>
+          <text x="344" y="262" fill="#e2e8f0" font-size="13" font-weight="600">定时 ETL / 校验</text>
+          <text x="344" y="290" fill="#94a3b8" font-size="12">规则明确别调大模型</text>
+          <text x="344" y="314" fill="#64748b" font-size="12">几十行代码最快最稳</text>
+        </svg>
+      </div>
+
+      <div class="stack" style="justify-content:space-between">
+        <div class="card emerald">
+          <div class="card-head"><span class="card-dot emerald"></span><h3>动手前先问三句</h3></div>
+          <ul>
+            <li><strong>① 改错了能回滚吗？</strong>（有沙箱兜底）</li>
+            <li><strong>② 机器能判及格吗？</strong>（不用人肉盯）</li>
+            <li><strong>③ 顺序真写不死吗？</strong>（全过才用）</li>
+          </ul>
+        </div>
+
+        <div class="card rose">
+          <div class="card-head"><span class="card-dot rose"></span><h3>四类活别放全自动权限</h3></div>
+          <ul>
+            <li><strong>不可逆写操作</strong>（改生产库 / 打款）</li>
+            <li><strong>必须由人签字担责</strong>（法务 / 医疗 / 人事）</li>
+            <li><strong>反馈极慢的决策</strong>（几个月才见分晓）</li>
+            <li><strong>不可信外部输入混写权限</strong>（防提示注入）</li>
+          </ul>
+        </div>
+
+        <div class="card amber">
+          <div class="card-head"><span class="card-dot amber"></span><h3>为什么编程最早跑通</h3></div>
+          <p><strong>编译器和单测就是现成的免费判卷器</strong>。你那行造得出自动判卷，Agent 才落得了地。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge violet">
+      <span class="b-tag">下一章</span>
+      <span>选对场景只是第一步。为什么早期 Agent 在对的场景里照样跑崩？下面拆开看外面的运行底座（Harness）。</span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">判据参考 · Anthropic《Building Effective AI Agents》(2024-12-19) · OWASP LLM01 提示注入安全边界</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

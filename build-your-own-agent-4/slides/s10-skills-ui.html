@@ -1,0 +1,44 @@
+<section class="slide" data-ch="03 逆向工作流" data-title="按需读知识与终端界面：1:47 读 Skill、查假引用、23% 代码写界面">
+  <div class="s-head" style="margin-bottom:9px">
+    <div class="nav-rail"><span class="step">01 立项与取舍</span><span class="arr">→</span><span class="step">02 内核与防拒答</span><span class="arr">→</span><span class="step on violet">03 逆向工作流</span><span class="arr">→</span><span class="step">04 拆台、审计与收口</span></div>
+    <h1 class="s-title"><span class="hl-v">1:47 按需读 Skill</span> · 查假引用 · <span class="hl">23% 代码写终端界面</span></h1>
+  </div>
+
+  <div class="s-body" style="gap:10px">
+    <div class="card violet" style="padding:7px 13px; flex:none">
+      <div class="bar-wrap">
+        <span style="font-size:11px; color:#e2e8f0; flex:none">常驻目录 <code>8,531 B</code>（2.1%）</span>
+        <div class="bar-track"><div class="bar-fill emerald" style="width:2.5%"></div></div>
+        <span style="font-size:11px; color:#a78bfa; flex:none">33份全文 <code>397,723 B</code></span>
+      </div>
+    </div>
+
+    <div class="cards c3" style="gap:11px; flex:1">
+      <div class="focus-card violet">
+        <div class="fc-num">1 : 47</div>
+        <div class="fc-title">24 工具与按需 Skill</div>
+        <div class="fc-desc"><code>21只读+1写+2执行</code>（MCP默认 <code>RiskWrite</code>）；搜 <code>"progressive disclosure"</code> <b>0命中</b>；<code>/skill</code> 截 <code>32k</code>（<code>analyze-sign 750 / r2 733行</code>）。</div>
+      </div>
+
+      <div class="focus-card amber">
+        <div class="fc-num">inventedCitations</div>
+        <div class="fc-title">查假引用记进日志</div>
+        <div class="fc-desc">关键词加权（<code>+8/+6/+3/+1</code> 无向量，前3条内联）；定四段格式，瞎编ID记入 <code>"inventedCitations"</code>。<br><b style="color:#fb7185">代价</b>：<code>knowledge/</code> 开箱是空库，得自己导。</div>
+      </div>
+
+      <div class="focus-card cyan">
+        <div class="fc-num">2.7× 界面</div>
+        <div class="fc-title">5,608 行边跑边插话</div>
+        <div class="fc-desc">四档视图；运行中可改队列 <code>/queue edit</code>、跑5个即时命令（<code>/think</code> 管折叠、<code>/effort</code> 调强度）、<code>^C</code> 留半成品。<br><b style="color:#fb7185">代价</b>：<code>ui</code> 测试仅 <b>10.7%</b>、<code>tools</code> <b>8.8%</b>。</div>
+      </div>
+    </div>
+
+    <div class="bridge rose"><span class="b-tag">下一章</span><span>自家功能讲完了，下面换个位置挑毛病：跟 pi 和 omp 硬比，挤掉水分还剩什么？</span></div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">基线 <b>926e615</b> · <code>skills.go:108-131</code> · <code>mcp/tools.go:103-105</code> · <code>knowledge/answer.go:203</code> · <code>ui/{hud.go,live.go}</code> · R03 §2 §4–6</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

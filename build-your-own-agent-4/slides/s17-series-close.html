@@ -1,0 +1,40 @@
+<section class="slide" data-ch="四讲总收口" data-title="四讲总收口：通用底座开源之后，个人拼行业规矩，团队拼底层基建">
+  <div class="s-head" style="margin-bottom:10px">
+    <div class="nav-rail"><span class="step">01 立项与取舍</span><span class="arr">→</span><span class="step">02 内核与防拒答</span><span class="arr">→</span><span class="step">03 逆向工作流</span><span class="arr">→</span><span class="step on rose">04 拆台、审计与收口</span></div>
+    <h1 class="s-title">四讲收口：底座开源后，<span class="hl-e">个人拼行业规矩</span>，<span class="hl-r">团队拼底层基建</span></h1>
+  </div>
+
+  <div class="s-body" style="gap:9px">
+    <div class="cards c4" style="gap:9px; flex:none">
+      <div class="kpi cyan" style="padding:7px 11px"><div class="l">Ch1 定边界</div><div class="d">6 块积木一块省不掉</div></div>
+      <div class="kpi emerald" style="padding:7px 11px"><div class="l">Ch2 拆 pi</div><div class="d"><code>11万行</code>可用下限</div></div>
+      <div class="kpi rose" style="padding:7px 11px"><div class="l">Ch3 拆 omp</div><div class="d"><code>153万行</code>代价账单</div></div>
+      <div class="kpi amber" style="padding:7px 11px"><div class="l">Ch4 写 re-agent</div><div class="d"><code>2.4万行</code> 4真差异/10落后</div></div>
+    </div>
+
+    <div class="cols" style="flex:none">
+      <div class="focus-card emerald" style="padding:10px 14px">
+        <div class="fc-title">一个人做得过通用大厂的地方</div>
+        <div class="fc-desc"><code>397KB</code> 一线逆向步骤、7 个本地解析工具、防误拒只读隔离、正反例各跑一遍的规矩。</div>
+      </div>
+      <div class="focus-card rose" style="padding:10px 14px">
+        <div class="fc-title">一个人拼不过工程团队的地方</div>
+        <div class="fc-desc">多级重试恢复、分叉会话树、并发锁、各家模型兼容补丁、OS 沙箱与 CI。</div>
+      </div>
+    </div>
+
+    <div class="cards c3" style="gap:10px; flex:1">
+      <div class="card cyan" style="padding:10px 13px"><div class="card-head"><span class="card-dot cyan"></span><h3>① 选对错能马上验出来的活</h3></div><p style="font-size:11px;line-height:1.55">跑一下本地程序就知道对不对，才改得动。</p></div>
+      <div class="card violet" style="padding:10px 13px"><div class="card-head"><span class="card-dot violet"></span><h3>② 循环抄现成的，精力花在边界与界面</h3></div><p style="font-size:11px;line-height:1.55">多花时间做输出截断、权限白名单和好盯的终端界面。</p></div>
+      <div class="card amber" style="padding:10px 13px"><div class="card-head"><span class="card-dot amber"></span><h3>③ 先攒评测题，再加功能</h3></div><p style="font-size:11px;line-height:1.55">拿我这仓 <code>0 Benchmark</code> 当反面教材：没回归题就不知改好改坏。</p></div>
+    </div>
+
+    <div class="bridge emerald"><span class="b-tag">最后</span><span>四讲幻灯片与 40 份源码核查笔记全部开源在仓库里，欢迎对照行号挑错。</span></div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src"><code>github.com/overkazaf/share-slides</code> · 四讲研究笔记全部开源 · 本讲基线 <b>926e615</b>（2026-07-31）· 全程只读源码</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

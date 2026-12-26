@@ -1,0 +1,77 @@
+<section class="slide" data-ch="01 代码分布" data-title="11.2 万行代码花在哪了：内核占 9.2%，大头在界面和模型兼容">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step on">01 代码分布</span><span class="arr">→</span>
+      <span class="step">02 主循环与容错</span><span class="arr">→</span>
+      <span class="step">03 会话与上下文</span><span class="arr">→</span>
+      <span class="step">04 工具与外围</span>
+    </div>
+    <h1 class="s-title">11.2 万行花在哪了：内核占 <span class="hl">9.2%</span>，大头在界面和兼容</h1>
+  </div>
+
+  <div class="s-body">
+    <div class="kpis">
+      <div class="kpi cyan"><div class="v">112,232 行</div><div class="l">9 包 495 文件</div></div>
+      <div class="kpi emerald"><div class="v">9.2%</div><div class="l">内核 10,368 行</div></div>
+      <div class="kpi amber"><div class="v">27 个</div><div class="l">依赖（内核 4 个）</div></div>
+      <div class="kpi violet"><div class="v">0.885×</div><div class="l">测试 99,331 行</div></div>
+    </div>
+
+    <div class="cols c64">
+      <div class="figure">
+        <svg viewBox="0 0 660 264" xmlns="http://www.w3.org/2000/svg">
+          <text x="14" y="22" fill="#94a3b8" font-size="12" font-weight="700">9 个包行数（前三个包占 82%）</text>
+
+          <text x="14" y="56" fill="#e2e8f0" font-size="12.5" font-weight="700">coding-agent</text>
+          <rect x="128" y="36" width="166" height="28" rx="4" fill="rgba(6,78,59,.55)" stroke="#34d399" stroke-width="1.3"/>
+          <text x="211" y="55" fill="#34d399" font-size="11.5" font-weight="700" text-anchor="middle">core 27,951</text>
+          <rect x="298" y="36" width="114" height="28" rx="4" fill="rgba(8,51,68,.55)" stroke="#22d3ee" stroke-width="1.3"/>
+          <text x="355" y="55" fill="#22d3ee" font-size="11.5" font-weight="700" text-anchor="middle">modes 18,862</text>
+          <rect x="416" y="36" width="54" height="28" rx="4" fill="rgba(30,41,59,.6)" stroke="#475569"/>
+          <text x="480" y="55" fill="#ffffff" font-size="12" font-weight="700">56,431 (50.3%)</text>
+
+          <text x="14" y="100" fill="#e2e8f0" font-size="12.5" font-weight="700">ai</text>
+          <rect x="128" y="80" width="132" height="28" rx="4" fill="rgba(120,53,15,.5)" stroke="#fbbf24" stroke-width="1.3"/>
+          <text x="270" y="99" fill="#fbbf24" font-size="12" font-weight="700">21,429 (19.1% 无内依赖)</text>
+
+          <text x="14" y="144" fill="#e2e8f0" font-size="12.5" font-weight="700">tui</text>
+          <rect x="128" y="124" width="88" height="28" rx="4" fill="rgba(8,51,68,.55)" stroke="#22d3ee" stroke-width="1.3"/>
+          <text x="226" y="143" fill="#22d3ee" font-size="12" font-weight="700">14,184 (12.6% 无内依赖)</text>
+
+          <text x="14" y="188" fill="#34d399" font-size="12.5" font-weight="700">agent</text>
+          <rect x="128" y="168" width="64" height="28" rx="4" fill="rgba(6,78,59,.6)" stroke="#34d399" stroke-width="1.6"/>
+          <text x="202" y="187" fill="#34d399" font-size="12" font-weight="700">10,368 (9.2%)</text>
+
+          <text x="14" y="232" fill="#94a3b8" font-size="12.5" font-weight="700">其余5包</text>
+          <rect x="128" y="212" width="60" height="28" rx="4" fill="rgba(30,41,59,.7)" stroke="#64748b" stroke-width="1.2"/>
+          <text x="198" y="228" fill="#cbd5e1" font-size="11.5" font-weight="600">8.8%: server 4,281 / sqlite 1,796[0调用]</text>
+          <text x="198" y="246" fill="#94a3b8" font-size="11">evals 1,277 / protocol 1,233 / client 1,233</text>
+        </svg>
+      </div>
+
+      <div class="stack">
+        <div class="focus-card emerald" style="flex:1">
+          <div class="fc-num">≈ 50%</div>
+          <div class="fc-title">一半代码在 UI 和多厂商兼容</div>
+          <div class="fc-desc">终端 UI <code>3.3万行</code> + 模型层 <code>2.1万行</code></div>
+        </div>
+        <div class="focus-card rose" style="flex:1">
+          <div class="fc-num">2 包白名单</div>
+          <div class="fc-title">依赖安装管得很严</div>
+          <div class="fc-desc"><code>--ignore-scripts</code> 只放行<code>2个包</code>、冷却<code>2天</code>、CI <code>34处</code>锁 SHA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge">
+      <span class="b-tag">往下看</span>
+      <span><code>agent</code> 包才一万行，却躺着新旧两套总控 —— <b>线上实际跑哪套？</b></span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">本地实测 · <b>583f153</b> · v0.83.0 · <b>generate-coding-agent-install-lock.mjs:16-19</b> · 详见 <b>research/P01</b></span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

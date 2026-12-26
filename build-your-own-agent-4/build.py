@@ -12,7 +12,7 @@ FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
         '  <link href="https://fonts.googleapis.com/css2?'
         'family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">')
 
-TITLE = "如何打造自己的 Agent · Chapter 4 · re-agent：把逆向写进骨架"
+TITLE = "如何打造自己的 Agent · Chapter 4 · re-agent（0xAF-Re）：从零写一个逆向工程专用 Agent 的得与失"
 
 
 def build():

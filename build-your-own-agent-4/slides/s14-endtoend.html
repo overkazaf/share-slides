@@ -1,0 +1,50 @@
+<section class="slide" data-ch="04 拆台、审计与收口" data-title="解题实录与四条逆向规矩：正反输入各跑一遍，目前零成功率跑分">
+  <div class="s-head" style="margin-bottom:8px">
+    <div class="nav-rail"><span class="step">01 立项与取舍</span><span class="arr">→</span><span class="step">02 内核与防拒答</span><span class="arr">→</span><span class="step">03 逆向工作流</span><span class="arr">→</span><span class="step on rose">04 拆台、审计与收口</span></div>
+    <h1 class="s-title">解题实录与规矩：<span class="hl-e">正反输入各跑一遍</span>验对错，目前<span class="hl-r">零成功率跑分</span></h1>
+  </div>
+
+  <div class="s-body" style="gap:8px">
+    <div style="font-size:11px; color:#cbd5e1; flex:none"><b><code>chall.js</code></b> <span class="badge-b">[B] README:232-339</span>（原始日志没入库，可用零 Token 命令 5 分钟手验）</div>
+
+    <div class="figure" style="padding:8px 12px; height:112px; flex:none">
+      <svg viewBox="0 0 1120 88" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="e2-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#64748b"/></marker></defs>
+        <rect x="4" y="6" width="216" height="74" rx="7" fill="rgba(76,29,149,.3)" stroke="#a78bfa"/>
+        <text x="18" y="34" fill="#a78bfa" font-size="12.5" font-weight="700">1. 列 4 步计划</text>
+        <text x="18" y="60" fill="#cbd5e1" font-size="11.5">看目录与 node -v</text>
+        <path d="M 224 43 L 248 43" stroke="#64748b" stroke-width="1.6" marker-end="url(#e2-a)"/>
+        <rect x="254" y="6" width="278" height="74" rx="7" fill="rgba(8,51,68,.35)" stroke="#22d3ee"/>
+        <text x="268" y="34" fill="#22d3ee" font-size="12.5" font-weight="700">2. 核对哈希与算法</text>
+        <text x="268" y="60" fill="#cbd5e1" font-size="11.5">sha256sum + 0x2a XOR</text>
+        <path d="M 536 43 L 560 43" stroke="#64748b" stroke-width="1.6" marker-end="url(#e2-a)"/>
+        <rect x="566" y="6" width="268" height="74" rx="7" fill="rgba(6,78,59,.35)" stroke="#34d399"/>
+        <text x="580" y="34" fill="#34d399" font-size="12.5" font-weight="700">3. 正例 exit=0</text>
+        <text x="580" y="60" fill="#ffffff" font-size="11.5">'0xaf{warmup_deck}'</text>
+        <path d="M 838 43 L 862 43" stroke="#64748b" stroke-width="1.6" marker-end="url(#e2-a)"/>
+        <rect x="868" y="6" width="248" height="74" rx="7" fill="rgba(136,19,55,.32)" stroke="#fb7185"/>
+        <text x="882" y="34" fill="#fb7185" font-size="12.5" font-weight="700">4. 反例 exit=1</text>
+        <text x="882" y="60" fill="#fecdd3" font-size="11.5">'wrong' (1m34s · in 162k)</text>
+      </svg>
+    </div>
+
+    <div class="cards c4" style="gap:9px; flex:1">
+      <div class="card cyan" style="padding:8px 11px"><div class="card-head" style="margin-bottom:3px"><span class="card-dot cyan"></span><h3><code>ctf-first-pass</code></h3></div><p style="font-size:10.6px;line-height:1.5">首轮零Token五连分诊。</p></div>
+      <div class="card amber" style="padding:8px 11px"><div class="card-head" style="margin-bottom:3px"><span class="card-dot amber"></span><h3><code>android-apk-frida</code></h3></div><p style="font-size:10.6px;line-height:1.5">单测测死 <code>CertificatePinner / TrustManagerImpl</code>。</p></div>
+      <div class="card violet" style="padding:8px 11px"><div class="card-head" style="margin-bottom:3px"><span class="card-dot violet"></span><h3><code>unidbg</code></h3></div><p style="font-size:10.6px;line-height:1.5">按报错补JNI，写明缺口。</p></div>
+      <div class="card orange" style="padding:8px 11px"><div class="card-head" style="margin-bottom:3px"><span class="card-dot orange"></span><h3>强混淆</h3></div><p style="font-size:10.6px;line-height:1.5">先跑传统去混淆工具。</p></div>
+    </div>
+
+    <div class="card rose" style="padding:7px 12px; flex:none">
+      <p style="font-size:10.8px; color:#fecdd3"><b>实话 →</b> 全仓只有 <b><code>164</code> 个单测</b>，<b><code>0 Benchmark / 0 自动评测集 / 0 成功率数字</code></b>（<code>out 2.2k</code>）。</p>
+    </div>
+
+    <div class="bridge"><span class="b-tag">往下问</span><span>题目能跑通，不代表接得住恶意样本，静态查一遍审批代码能抓出几个洞？</span></div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src"><code>README.md:232-339</code>（标 <b>[B]</b>）· <code>skills/*/SKILL.md</code> · <code>internal/tools/tools_test.go:271-300</code> · R05</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

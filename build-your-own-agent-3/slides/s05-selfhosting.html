@@ -1,0 +1,102 @@
+<section class="slide" data-ch="01 规模与自举" data-title="自举闭环：15.4% 提交署名项目机器人，对内让路、对外严审">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step on">01 规模与自举</span><span class="arr">→</span>
+      <span class="step">02 内核与容错</span><span class="arr">→</span>
+      <span class="step">03 Rust 同进程账单</span><span class="arr">→</span>
+      <span class="step">04 规则、评测与取舍</span>
+    </div>
+    <h1 class="s-title">自举闭环：<span class="hl-a">15.4% 提交</span>署名项目机器人，对内让路、对外严审</h1>
+  </div>
+
+  <div class="s-body">
+    <div class="cols">
+      <div class="figure">
+        <svg viewBox="0 0 540 365" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="rb-a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+            </marker>
+            <marker id="rb-l" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#fb923c"/>
+            </marker>
+          </defs>
+          <text x="16" y="22" fill="#fb923c" font-size="12" font-weight="700">robomp 工单闭环（3.2 万行 Python）</text>
+
+          <rect x="16" y="38" width="414" height="54" rx="7" fill="rgba(8,51,68,.35)" stroke="#22d3ee" stroke-width="1.3"/>
+          <text x="30" y="70" fill="#22d3ee" font-size="12.5" font-weight="700">① Issue 开启与自动分类打标</text>
+          <path d="M 223 92 L 223 114" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#rb-a)"/>
+
+          <rect x="16" y="118" width="414" height="60" rx="7" fill="rgba(6,78,59,.3)" stroke="#34d399" stroke-width="1.3"/>
+          <text x="30" y="143" fill="#34d399" font-size="12.5" font-weight="700">② 独立 worktree 起 omp --mode rpc</text>
+          <text x="30" y="164" fill="#fbbf24" font-size="11">令牌隔离：写回远端走外部 sidecar</text>
+          <path d="M 223 178 L 223 200" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#rb-a)"/>
+
+          <rect x="16" y="204" width="414" height="54" rx="7" fill="rgba(6,78,59,.3)" stroke="#34d399" stroke-width="1.3"/>
+          <text x="30" y="236" fill="#34d399" font-size="12.5" font-weight="700">③ 复现修复或咨询单 4h 自动关单</text>
+          <path d="M 223 258 L 223 280" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#rb-a)"/>
+
+          <rect x="16" y="284" width="414" height="58" rx="7" fill="rgba(76,29,149,.3)" stroke="#a78bfa" stroke-width="1.3"/>
+          <text x="30" y="310" fill="#a78bfa" font-size="12.5" font-weight="700">④ 四段模板提 PR + --continue 续改</text>
+          <text x="30" y="330" fill="#cbd5e1" font-size="11">Repro / Cause / Fix / Verify</text>
+
+          <path d="M 430 313 L 470 313 L 470 65 L 436 65" fill="none" stroke="#fb923c" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#rb-l)"/>
+          <text x="478" y="196" fill="#fb923c" font-size="11" font-weight="700">自举</text>
+        </svg>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-dot orange"></span>
+            <h3>16,613 提交分布</h3>
+            <span class="card-num"><span class="badge-a">[A]</span> 同域邮箱仅证署名</span>
+          </div>
+          <table class="t compact">
+            <tbody>
+              <tr>
+                <td class="k"><code>me@can.ac</code></td>
+                <td style="width:40%"><div class="bar-track"><div class="bar-fill cyan" style="width:100%"></div></div></td>
+                <td>53.0% [8,807]</td>
+              </tr>
+              <tr class="row-hl-rose">
+                <td class="k"><code>omp@can.ac</code></td>
+                <td><div class="bar-track"><div class="bar-fill orange" style="width:29%"></div></div></td>
+                <td class="k"><span class="tag orange">15.4% [2,564]</span></td>
+              </tr>
+              <tr>
+                <td><code>Mario</code></td>
+                <td><div class="bar-track"><div class="bar-fill" style="width:15%"></div></div></td>
+                <td>8.1% [1,339]</td>
+              </tr>
+              <tr>
+                <td>其余 403 人</td>
+                <td><div class="bar-track"><div class="bar-fill" style="width:44%"></div></div></td>
+                <td>23.5% [3,903]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="focus-card rose" style="flex:1">
+          <div class="fc-title">CONTRIBUTING.md 内外规矩</div>
+          <div class="fc-desc">
+            <strong>对内别抢机器人工单</strong>（<code>:28</code>）：先开单会被捡走撞车。<br>
+            <strong>对外禁甩免审 AI PR</strong>（<code>:38</code>）：人类须逐文件亲审。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge violet">
+      <span class="b-tag">下一章</span>
+      <span>自举把 TS 推到 72 万行，那在内核、上下文和模型层，它具体改了什么？</span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src"><b>python/robomp/README.md:1-22 · CONTRIBUTING.md:28-32, 38-51</b> · git log --all 全史 16,613 commit（HEAD 09a7c8656）</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

@@ -1,0 +1,75 @@
+<section class="slide" data-ch="03 两个开源样本" data-title="极简样本 pi：11 万行 TS，默认只开 4 个工具，六件事明确不做">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 什么活该用</span><span class="arr">→</span>
+      <span class="step">02 底座管哪五件事</span><span class="arr">→</span>
+      <span class="step on emerald">03 两个开源样本</span><span class="arr">→</span>
+      <span class="step">04 模型账本与起步</span>
+    </div>
+    <h1 class="s-title">极简样本 <code>pi</code>：<span class="hl">11 万行 TS</span>，默认只开 4 个工具，六件事明确不做</h1>
+  </div>
+
+  <div class="s-body">
+    <div class="kpis">
+      <div class="kpi cyan">
+        <div class="v">110,436 行 TS</div>
+        <div class="d">MIT 开源 · 一个人读得完（<code>v0.83.0</code>）</div>
+      </div>
+      <div class="kpi emerald">
+        <div class="v">81,545 ★</div>
+        <div class="d">10,068 fork · OpenClaw 底层用的就是它</div>
+      </div>
+      <div class="kpi amber">
+        <div class="v">默认 4 / 7 工具</div>
+        <div class="bar-wrap">
+          <span style="font-size:9.5px; color:var(--muted)"><code>read/bash/edit/write</code></span>
+          <div class="bar-track"><div class="bar-fill amber" style="width:57%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cols c64">
+      <div class="figure" style="padding:10px 14px">
+        <table class="t compact">
+          <thead>
+            <tr>
+              <th style="width:42%">README 六条「刻意不做」</th>
+              <th>官方给的现成替代做法</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="k"><span class="tag rose">不做内置 MCP</span></td><td>写个带清楚 README 的 CLI 小工具</td></tr>
+            <tr><td class="k"><span class="tag rose">不做子代理</span></td><td><code>tmux</code> 多开进程，或自己写扩展</td></tr>
+            <tr><td class="k"><span class="tag rose">不做权限弹窗</span></td><td>丢进容器跑，或自写拦截钩子</td></tr>
+            <tr><td class="k"><span class="tag rose">不做 Plan 模式</span></td><td>让模型先把方案写进普通文件里看</td></tr>
+            <tr><td class="k"><span class="tag rose">不做内置 Todo</span></td><td>直接读写明文 <code>TODO.md</code></td></tr>
+            <tr><td class="k"><span class="tag rose">不做后台 Bash</span></td><td>统一走 <code>tmux</code>，所有进程看得见</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="stack" style="justify-content:space-between">
+        <div class="focus-card violet" style="flex:1; justify-content:center">
+          <div class="fc-title">明文 JSONL 会话树 + 自写热加载扩展</div>
+          <div class="fc-desc">对话存成可读的 JSONL 树，随时 <code>fork/resume</code> 退回分叉；还能让 <code>pi</code> 自己写扩展并当场热加载。</div>
+        </div>
+
+        <div class="focus-card cyan" style="flex:1; justify-content:center">
+          <div class="fc-title">只给基础原语，不替你定工作流</div>
+          <div class="fc-desc"><em>"primitives, not features"</em>（<code>this one is yours</code>）。第 2 讲我们就逐行拆它的主循环与会话树代码。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge">
+      <span class="b-tag">再看另一头</span>
+      <span>pi 证明了 4 个工具就能干活。反过来，把实战里踩过的坑全用代码补上，会写成多重？</span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">出处 · <b>pi-mono/packages/coding-agent/README.md</b> · pi.dev (2026-08-01) · 本地 <b>v0.83.0</b> 实测 · Mario Zechner 博客 (2025-11-30)</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

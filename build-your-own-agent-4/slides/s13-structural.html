@@ -1,0 +1,42 @@
+<section class="slide" data-ch="04 拆台、审计与收口" data-title="剩下的 4 条真结构差异：只有 1 条真来自逆向业务">
+  <div class="s-head" style="margin-bottom:10px">
+    <div class="nav-rail"><span class="step">01 立项与取舍</span><span class="arr">→</span><span class="step">02 内核与防拒答</span><span class="arr">→</span><span class="step">03 逆向工作流</span><span class="arr">→</span><span class="step on rose">04 拆台、审计与收口</span></div>
+    <h1 class="s-title">剩下的 <span class="hl-a">4 条真结构差异</span>：只有 <span class="hl-r">1 条</span>真来自逆向业务</h1>
+  </div>
+
+  <div class="s-body" style="gap:10px">
+    <div class="cards c2" style="gap:12px; flex:1">
+      <div class="focus-card cyan">
+        <div class="fc-num">S1 · 1 依赖单二进制</div>
+        <div class="fc-title">拷上离线裸机就能跑</div>
+        <div class="fc-desc"><code>CGO_ENABLED=0</code> 4 平台，<code>go:embed ≈403KB</code>；对付没网、没装 Node 的实验机。</div>
+      </div>
+
+      <div class="focus-card amber">
+        <div class="fc-num">S2 · 调外部 Agent CLI</div>
+        <div class="fc-title">拿现成 Agent 当模型使</div>
+        <div class="fc-desc"><code>cli-tmux 1,443 行</code>管后台会话与 3 种 JSONL 流；顺带<b>直接用包月订阅</b>，不烧按量 API。</div>
+      </div>
+
+      <div class="focus-card rose">
+        <div class="fc-num">S3 · 内核级防拒答隔离</div>
+        <div class="fc-title">唯一真从逆向长出来的做法</div>
+        <div class="fc-desc"><code>Isolated + FreshSession + 14 只读工具</code>；靠缩上下文、拔写和运行权来避开安全误拒。</div>
+      </div>
+
+      <div class="focus-card violet">
+        <div class="fc-num">S4 · 只留 1 个 Provider 接口</div>
+        <div class="fc-title">只考虑自己一个人维护</div>
+        <div class="fc-desc">全仓仅 <code>3 方法 + 8 回调</code>（另两家是 33 / 25+39 个钩子）；不指望别人写插件。</div>
+      </div>
+    </div>
+
+    <div class="bridge"><span class="b-tag">往下问</span><span>架构账算完了，实际拿它做题是什么流程？审批闸到底严不严？</span></div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">判据：只改配置 / <code>SKILL.md</code> / 现成扩展能否复刻 · 源码证据见 R04 §2 🔴 <code>S1–S4</code></span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

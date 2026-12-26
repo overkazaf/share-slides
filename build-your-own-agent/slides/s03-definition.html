@@ -1,0 +1,87 @@
+<section class="slide" data-ch="01 什么活该用" data-title="最小闭环：模型自己决定下一步，而且能看见执行结果">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step on">01 什么活该用</span><span class="arr">→</span>
+      <span class="step">02 底座管哪五件事</span><span class="arr">→</span>
+      <span class="step">03 两个开源样本</span><span class="arr">→</span>
+      <span class="step">04 模型账本与起步</span>
+    </div>
+    <h1 class="s-title">最小闭环：模型<span class="hl">自己决定下一步</span>，而且能看见执行结果</h1>
+  </div>
+
+  <div class="s-body">
+    <div class="cols c64">
+      <div class="figure">
+        <svg viewBox="0 0 660 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="ar-s3" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#94a3b8"/>
+            </marker>
+            <marker id="ar-s3c" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#22d3ee"/>
+            </marker>
+          </defs>
+
+          <rect x="20" y="18" width="620" height="278" rx="12" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="7,4" opacity=".7"/>
+          <text x="38" y="42" fill="#fbbf24" font-size="12" font-weight="700">AGENT 主循环</text>
+
+          <rect x="44" y="66" width="240" height="74" rx="8" fill="rgba(120,53,15,.38)" stroke="#fbbf24" stroke-width="1.8"/>
+          <text x="164" y="98" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">① 模型决定下一步</text>
+          <text x="164" y="122" fill="#fcd34d" font-size="12" text-anchor="middle">读当前记录现场判断</text>
+
+          <rect x="376" y="66" width="240" height="74" rx="8" fill="rgba(6,78,59,.42)" stroke="#34d399" stroke-width="1.8"/>
+          <text x="496" y="98" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">② 调工具改环境</text>
+          <text x="496" y="122" fill="#6ee7b7" font-size="12" text-anchor="middle">读写文件与跑命令</text>
+
+          <rect x="376" y="196" width="240" height="74" rx="8" fill="rgba(76,29,149,.42)" stroke="#a78bfa" stroke-width="1.8"/>
+          <text x="496" y="228" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">③ 结果塞回上下文</text>
+          <text x="496" y="252" fill="#ddd6fe" font-size="12" text-anchor="middle">报错也原样传回来</text>
+
+          <rect x="44" y="196" width="240" height="74" rx="8" fill="rgba(8,51,68,.45)" stroke="#22d3ee" stroke-width="1.8"/>
+          <text x="164" y="228" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">④ 自己判断收工</text>
+          <text x="164" y="252" fill="#67e8f9" font-size="12" text-anchor="middle">不再调工具就停下</text>
+
+          <path d="M 284 103 L 370 103" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#ar-s3)"/>
+          <path d="M 496 140 L 496 190" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#ar-s3)"/>
+          <path d="M 376 233 L 284 134" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#ar-s3)"/>
+          <path d="M 164 140 L 164 190" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5,4" fill="none" marker-end="url(#ar-s3c)"/>
+
+          <rect x="20" y="318" width="620" height="64" rx="9" fill="rgba(76,29,149,.36)" stroke="#a78bfa" stroke-width="1.6"/>
+          <text x="330" y="346" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">只追加上下文 Context</text>
+          <text x="330" y="368" fill="#cbd5e1" font-size="12" text-anchor="middle">每步动作和结果只追加不覆盖</text>
+        </svg>
+      </div>
+
+      <div class="stack" style="justify-content:space-between">
+        <div class="focus-card emerald">
+          <div class="fc-num">01 · 手里有工具</div>
+          <div class="fc-title">能真动手改外部环境</div>
+          <div class="fc-desc">没这一条就是纯聊天问答，只能动嘴给建议。</div>
+        </div>
+
+        <div class="focus-card amber">
+          <div class="fc-num">02 · 自己定停不停</div>
+          <div class="fc-title">看现场结果决定继不继续</div>
+          <div class="fc-desc">没这一条就是固定流水线，遇到意外分支直接卡死。</div>
+        </div>
+
+        <div class="focus-card violet">
+          <div class="fc-num">03 · 结果能传回来</div>
+          <div class="fc-title">执行反馈追加进下一轮输入</div>
+          <div class="fc-desc">没这一条就是盲写脚本，改错了也没法看着报错改回来。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge">
+      <span class="b-tag">往下问</span>
+      <span>不是所有任务都得把方向盘全交给模型。人与模型的控制权到底分几档？</span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">代码骨架对照 · <b>pi-mono/packages/agent/src/agent-loop.ts</b> · 概念界定参考 Anthropic《Building Effective AI Agents》(2024-12-19)</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

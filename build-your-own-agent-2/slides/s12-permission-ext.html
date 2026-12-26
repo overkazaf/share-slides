@@ -1,0 +1,76 @@
+<section class="slide" data-ch="04 工具与外围" data-title="全仓没写权限弹窗：只留拦截钩子，分两趟启动先问信任">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 代码分布</span><span class="arr">→</span>
+      <span class="step">02 主循环与容错</span><span class="arr">→</span>
+      <span class="step">03 会话与上下文</span><span class="arr">→</span>
+      <span class="step on amber">04 工具与外围</span>
+    </div>
+    <h1 class="s-title">全仓没写权限弹窗：只留<span class="hl">拦截钩子</span>，分两趟启动先问信任</h1>
+  </div>
+
+  <div class="s-body">
+    <div class="figure" style="flex:none;height:92px;padding:8px 14px">
+      <svg viewBox="0 0 1100 74" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ex-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#fbbf24"/></marker>
+        </defs>
+        <rect x="12" y="8" width="322" height="58" rx="7" fill="rgba(30,41,59,.7)" stroke="#64748b" stroke-width="1.4"/>
+        <text x="173" y="32" fill="#e2e8f0" font-size="12.5" font-weight="700" text-anchor="middle">① 第1趟：只载全局插件</text>
+        <text x="173" y="52" fill="#94a3b8" font-size="11" text-anchor="middle">TS 插件无沙箱跑主进程</text>
+
+        <path d="M 334 37 L 376 37" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#ex-ar)"/>
+
+        <rect x="384" y="8" width="286" height="58" rx="7" fill="rgba(120,53,15,.38)" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="527" y="32" fill="#fbbf24" font-size="12.5" font-weight="700" text-anchor="middle">② 弹框问项目信任</text>
+        <text x="527" y="52" fill="#e2e8f0" font-size="11" text-anchor="middle">别让仓库代码先跑起来</text>
+
+        <path d="M 670 37 L 712 37" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#ex-ar)"/>
+
+        <rect x="720" y="8" width="368" height="58" rx="7" fill="rgba(6,78,59,.42)" stroke="#34d399" stroke-width="1.6"/>
+        <text x="904" y="32" fill="#34d399" font-size="12.5" font-weight="700" text-anchor="middle">③ 第2趟：载项目4类配置</text>
+        <text x="904" y="52" fill="#e2e8f0" font-size="11" text-anchor="middle">extensions / skills / prompts / themes</text>
+      </svg>
+    </div>
+
+    <div class="cols c46">
+      <div class="card" style="padding:8px 12px;display:flex;flex-direction:column;justify-content:center">
+        <table class="t compact">
+          <thead>
+            <tr><th>搜 permission 仅 3 处注释和许可证</th><th style="width:86px">现状</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="k">确认弹窗 / 命令黑白名单</td><td><span class="tag rose">没写</span></td></tr>
+            <tr><td class="k">路径限制 / 敏感文件保护</td><td><span class="tag rose">没写</span></td></tr>
+            <tr><td class="k">只读模式</td><td><span class="tag amber">不挂写工具</span></td></tr>
+            <tr class="row-hl-emerald"><td class="k">当主力用：容器 + <code>34行</code>官方权限插件</td><td><span class="tag emerald">建议配齐</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="stack">
+        <div class="focus-card amber" style="flex:1">
+          <div class="fc-num">复核更正 ③ · 14 / 33</div>
+          <div class="fc-title">33 个钩子里 14 个能改流程</div>
+          <div class="fc-desc">更正上讲数漏的 <code>8个</code>；自带 <code>79个</code>示例。</div>
+        </div>
+        <div class="focus-card emerald" style="flex:1">
+          <div class="fc-num">插件边界</div>
+          <div class="fc-title">558行Plan / 321行沙箱 / 610行新厂商</div>
+          <div class="fc-desc">改判停或条目种类只能 fork；<code>core/</code> 仍留 3 把关闭工具与 <code>746行</code> HTML 导出。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge">
+      <span class="b-tag">往下看</span>
+      <span>内核加工具不到两万行 —— <b>剩下 3.5 万行模型层和 TUI 花在哪了？</b></span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src"><b>agent-loop.ts:636</b> · <b>permission-gate.ts (34行)</b> · <b>extensions/types.ts:1198</b> · <b>resource-loader.ts:379</b> · <b>583f153</b> · <b>research/P06–P07</b></span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

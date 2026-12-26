@@ -7,7 +7,9 @@
 import json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).parent
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+import shutil
+CHROME = (shutil.which("google-chrome") or shutil.which("chromium")
+          or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 MARGIN = 5
 
 PROBE = r"""
@@ -38,7 +40,7 @@ window.addEventListener('load',function(){setTimeout(function(){
 
 src = (ROOT / "index.html").read_text(encoding="utf-8")
 (ROOT / "p.html").write_text(src.replace("</body>", PROBE + "\n</body>"), encoding="utf-8")
-dom = subprocess.run([CHROME, "--headless", "--disable-gpu", "--virtual-time-budget=6000",
+dom = subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=6000",
                       "--dump-dom", f"file://{ROOT}/p.html"], capture_output=True, text=True).stdout
 (ROOT / "p.html").unlink(missing_ok=True)
 m = re.search(r'<pre id="p-out">(.*?)</pre>', dom, re.S)

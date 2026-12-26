@@ -1,0 +1,37 @@
+<section class="slide" data-ch="01 立项与取舍" data-title="逆向七道坎交账：4 条已落地、2 条半成品、1 条仍有漏洞">
+  <div class="s-head" style="margin-bottom:9px">
+    <div class="nav-rail"><span class="step on">01 立项与取舍</span><span class="arr">→</span><span class="step">02 内核与防拒答</span><span class="arr">→</span><span class="step">03 逆向工作流</span><span class="arr">→</span><span class="step">04 拆台、审计与收口</span></div>
+    <h1 class="s-title">逆向七道坎交账：<span class="hl-e">4 条落地</span> · <span class="hl-a">2 条半成</span> · <span class="hl-r">1 条有漏洞</span></h1>
+  </div>
+
+  <div class="s-body" style="gap:9px">
+    <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+      <div class="kpi emerald" style="padding:6px 12px"><div class="v">4 / 7 已落地</div></div>
+      <div class="kpi amber" style="padding:6px 12px"><div class="v">2 / 7 半成品</div></div>
+      <div class="kpi rose" style="padding:6px 12px"><div class="v">1 / 7 有漏洞</div></div>
+    </div>
+
+    <div class="figure" style="padding:6px 12px; flex:none">
+      <table class="t compact">
+        <thead><tr><th style="width:27%">逆向痛点</th><th style="width:61%">代码做法与现状短板</th><th style="width:12%">状态</th></tr></thead>
+        <tbody>
+          <tr><td class="k">① 二进制算术不可信</td><td>24 工具（21 只读）本地算，不让模型心算</td><td><span class="tag emerald">已落地</span></td></tr>
+          <tr><td class="k">② 依赖 IDA/Ghidra GUI</td><td><code>reverse_toolkit</code> 20 族无状态调用，<strong style="color:#fbbf24">没接常驻库</strong></td><td><span class="tag amber">半成品</span></td></tr>
+          <tr><td class="k">③ 反汇编一秒爆窗口</td><td><code>24k</code> 头60/尾40硬截落盘 + <code>48k</code> 每轮瘦身</td><td><span class="tag emerald">已落地</span></td></tr>
+          <tr><td class="k">④ 瞎猜早停或死循环</td><td>双模型（生成92% vs 公开37%）+ 默认 <code>8 轮</code>封顶</td><td><span class="tag emerald">已落地</span></td></tr>
+          <tr><td class="k">⑤ 结论须可复现</td><td>只追加 JSONL + <code>repair()</code>；<strong style="color:#fbbf24">但 0 Benchmark</strong></td><td><span class="tag amber">半成品</span></td></tr>
+          <tr><td class="k">⑥ 恶意样本即攻击面</td><td>写了 <code>tier×mode</code>，<strong>但默认 <code>safe</code> 放行一切、<code>bash -c</code> 无沙箱</strong></td><td><span class="tag rose">有漏洞</span></td></tr>
+          <tr><td class="k">⑦ 强混淆最难啃</td><td><code>33</code> 份 Skill <code>1:47</code> 按需读（OLLVM 583/VMP 604/JSVMP 620/SO 428）</td><td><span class="tag emerald">已落地</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bridge"><span class="b-tag">往下问</span><span>为了解这七道坎，写出来的代码有多大，又有哪些工程短板？</span></div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">基线 <b>926e615</b> · <code>internal/tools/output.go:3-7</code> · <code>internal/core/{compaction.go,session.go}</code> · <code>92% vs 37%</code> 引自第一讲 R09 · R02/R03/R06</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

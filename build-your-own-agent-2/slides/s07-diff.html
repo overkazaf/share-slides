@@ -1,0 +1,76 @@
+<section class="slide" data-ch="02 主循环与容错" data-title="教科书 6 行伪代码 vs 真实代码 121 + 517 行">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 代码分布</span><span class="arr">→</span>
+      <span class="step on emerald">02 主循环与容错</span><span class="arr">→</span>
+      <span class="step">03 会话与上下文</span><span class="arr">→</span>
+      <span class="step">04 工具与外围</span>
+    </div>
+    <h1 class="s-title">教科书 6 行伪代码 vs 真实代码 <span class="hl-e">121 + 517 行</span></h1>
+  </div>
+
+  <div class="s-body">
+    <div class="figure" style="flex:none;height:86px;padding:8px 14px">
+      <svg viewBox="0 0 1100 68" xmlns="http://www.w3.org/2000/svg">
+        <rect x="12" y="10" width="180" height="48" rx="7" fill="rgba(30,41,59,.7)" stroke="#64748b" stroke-width="1.4"/>
+        <text x="102" y="39" fill="#cbd5e1" font-size="13" font-weight="700" text-anchor="middle">教科书 6 行</text>
+
+        <text x="220" y="39" fill="#fbbf24" font-size="14" font-weight="700" text-anchor="middle">VS</text>
+
+        <rect x="248" y="10" width="234" height="48" rx="7" fill="rgba(120,53,15,.36)" stroke="#fbbf24" stroke-width="1.4"/>
+        <text x="365" y="39" fill="#fbbf24" font-size="12.5" font-weight="700" text-anchor="middle">外层会话重试 (:1064)</text>
+
+        <rect x="496" y="10" width="248" height="48" rx="7" fill="rgba(6,78,59,.45)" stroke="#34d399" stroke-width="1.6"/>
+        <text x="620" y="39" fill="#34d399" font-size="12.5" font-weight="700" text-anchor="middle">121 行零 IO 循环体</text>
+
+        <rect x="758" y="10" width="330" height="48" rx="7" fill="rgba(8,51,68,.45)" stroke="#22d3ee" stroke-width="1.6"/>
+        <text x="923" y="39" fill="#22d3ee" font-size="12.5" font-weight="700" text-anchor="middle">517 行工具调度（共 25 项细节）</text>
+      </svg>
+    </div>
+
+    <div class="cards c2" style="flex:1">
+      <div class="card cyan">
+        <div class="card-head"><span class="card-dot cyan"></span><h3>① 用户中途改主意</h3></div>
+        <ul>
+          <li><code>follow-up</code> 排队新任务，<code>steering</code> 在工具间隙插话</li>
+          <li>按 Ctrl-C 停下时，保留半截回复写进文件</li>
+        </ul>
+      </div>
+
+      <div class="card amber">
+        <div class="card-head"><span class="card-dot amber"></span><h3>② 模型侧掉链子</h3></div>
+        <ul>
+          <li>每轮重取 OAuth Key，<code>length</code> 截断整批拒跑</li>
+          <li>外层摘掉报错做退避重试</li>
+        </ul>
+      </div>
+
+      <div class="card emerald">
+        <div class="card-head"><span class="card-dot emerald"></span><h3>③ 跑工具的脏活（517 行）</h3></div>
+        <ul>
+          <li>含写工具降串行，UI 与文件分走两条时间线</li>
+          <li><b>并行工具全部要求停止，才中止整轮</b></li>
+        </ul>
+      </div>
+
+      <div class="card violet">
+        <div class="card-head"><span class="card-dot violet"></span><h3>④ 两套账本</h3></div>
+        <ul>
+          <li>内部记全量事件，过滤后才喂给模型</li>
+          <li><code>10</code> 种事件等监听器跑完才回 <code>idle</code>（<code>33</code> 外挂钩子；宿主判停钩子仅测试在用）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bridge violet">
+      <span class="b-tag">进第三段</span>
+      <span>自己写时建议按「<b>中断 → 插话 → 压缩 → 并行</b>」补齐 —— <b>下面看每轮消息怎么存盘、满了怎么裁。</b></span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src"><b>agent-session.ts:1064</b> · <b>agent-loop.ts:155-275 / :381-754</b> · 25 项完整对照见 <b>research/P02 §7</b> · <b>583f153</b></span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

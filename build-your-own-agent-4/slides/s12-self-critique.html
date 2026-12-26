@@ -1,0 +1,46 @@
+<section class="slide" data-ch="04 拆台、审计与收口" data-title="先拆自己的台：6 条其实只是配置，10 条工程能力明确落后">
+  <div class="s-head" style="margin-bottom:9px">
+    <div class="nav-rail"><span class="step">01 立项与取舍</span><span class="arr">→</span><span class="step">02 内核与防拒答</span><span class="arr">→</span><span class="step">03 逆向工作流</span><span class="arr">→</span><span class="step on rose">04 拆台、审计与收口</span></div>
+    <h1 class="s-title">先拆自己的台：<span class="hl-a">6 条只是配置</span>，<span class="hl-r">10 条工程落后</span></h1>
+  </div>
+
+  <div class="s-body" style="gap:10px">
+    <div class="cols">
+      <div class="card amber" style="padding:11px 14px">
+        <div class="card-head"><span class="card-dot amber"></span><h3>🟡 只是配置或内容 · 6 条</h3></div>
+        <ul style="font-size:10.9px;line-height:1.6">
+          <li><strong><code>C1</code> 33份Skill</strong>（值钱的是 <code>397KB</code> 笔记）</li>
+          <li><strong><code>C2</code> 4份提示词</strong>（<code>5,222B</code>）</li>
+          <li><strong><code>C3</code> 24工具拆开看</strong> = <code>10通用+5基建+1模板+1白名单壳</code> → <strong>真自写逆向工具仅 <code>7个</code></strong>（<code>entropy/find_bytes/carve/decode/triage/mitigations/apk_inspect</code>）</li>
+          <li><strong><code>C4</code> 双模型</strong>（omp有10角色）</li>
+          <li><strong><code>C5</code> <code>tier×mode</code></strong>（pi插件仅 <code>34行</code>）</li>
+          <li><strong><code>C6</code> MCP</strong>（omp有 <code>200字</code>截断）</li>
+        </ul>
+      </div>
+
+      <div class="stack" style="gap:10px">
+        <div class="card rose" style="padding:11px 14px; flex:1">
+          <div class="card-head"><span class="card-dot rose"></span><h3>🔵 明确落后 · 10 项挑 5 项</h3></div>
+          <ul style="font-size:10.9px;line-height:1.6">
+            <li><strong>① 零重试</strong> · <strong>② <code>maxTurns=8</code> 易撞顶</strong></li>
+            <li><strong>③ 线性会话不能回退</strong> · <strong>④ 工具全串行</strong></li>
+            <li><strong>⑤ 29词子串很脆</strong>（<code>「不想执行命令」→ executor</code>）</li>
+          </ul>
+        </div>
+
+        <div class="focus-card cyan" style="padding:10px 14px">
+          <div class="fc-title">实话</div>
+          <div class="fc-desc"><code>1/3</code> 是业务差异，<b><code>2/3</code> 是 <code>1人5天 vs 246天/82天</code> 工时差</b>；真沙箱靠 <b>Codex <code>--sandbox read-only</code></b>。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge"><span class="b-tag">往下问</span><span>6 条配置和 10 条短板都认了，光改配置做不到的结构差异剩几条？</span></div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">顺序锁死在 P13 之前 · 三仓本地实测对照 <b>926e615</b> / <code>pi</code> / <code>oh-my-pi</code> · 逐条裁定见 R04 §2</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

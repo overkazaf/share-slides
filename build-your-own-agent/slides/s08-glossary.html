@@ -1,0 +1,87 @@
+<section class="slide" data-ch="02 底座管哪五件事" data-title="十个常见名词：按五个工程问题对号入座">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 什么活该用</span><span class="arr">→</span>
+      <span class="step on violet">02 底座管哪五件事</span><span class="arr">→</span>
+      <span class="step">03 两个开源样本</span><span class="arr">→</span>
+      <span class="step">04 模型账本与起步</span>
+    </div>
+    <h1 class="s-title">十个常见名词：按<span class="hl-v">五个工程问题</span>对号入座</h1>
+  </div>
+
+  <div class="s-body">
+    <div class="kpis">
+      <div class="kpi violet">
+        <div class="v">10 个词 → 5 件事</div>
+        <div class="d">遇到新词先看它管底座里哪一环</div>
+      </div>
+      <div class="kpi amber">
+        <div class="v">~几十 Token</div>
+        <div class="d"><code>SKILL</code> 常驻目录开销，用到才读全文</div>
+      </div>
+      <div class="kpi rose">
+        <div class="v">4× vs 15× Token</div>
+        <div class="bar-wrap" style="margin-top:2px">
+          <div class="bar-track"><div class="bar-fill amber" style="width:27%"></div></div>
+          <div class="bar-track"><div class="bar-fill rose" style="width:100%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="figure" style="padding:10px 14px">
+      <table class="t">
+        <thead>
+          <tr>
+            <th style="width:17%">工程问题</th>
+            <th style="width:28%">对应名词</th>
+            <th style="width:31%">干什么用</th>
+            <th>管不到什么 / 常见踩坑</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag cyan">① 带什么上桌</span></td>
+            <td class="k">Prompt / Context / Memory</td>
+            <td>单轮指令 vs 当轮桌面 vs 跨局存档</td>
+            <td>别把百万窗口当垃圾桶乱塞</td>
+          </tr>
+          <tr>
+            <td><span class="tag amber">② 靠什么动手</span></td>
+            <td class="k">Tools (Function Calling) / SKILL</td>
+            <td>吐结构化参数调代码 vs 按需翻手册</td>
+            <td>一次挂四五十个工具反而挑花眼</td>
+          </tr>
+          <tr>
+            <td><span class="tag emerald">③ 怎么跑与退</span></td>
+            <td class="k">Loop / 会话树 (Graph)</td>
+            <td>决策执行回传 vs 只追加分叉树</td>
+            <td><b>只退聊天记录，退不了已改的磁盘</b></td>
+          </tr>
+          <tr>
+            <td><span class="tag orange">④ 怎么接外部</span></td>
+            <td class="k">MCP / Hook 扩展点</td>
+            <td>统一插口 <code>N×M→1×N</code> vs 节点插代码</td>
+            <td>Hook 跑在主进程里，<b>不是安全沙箱</b></td>
+          </tr>
+          <tr>
+            <td><span class="tag rose">⑤ 多步怎么排</span></td>
+            <td class="k">Workflow / 多 Agent</td>
+            <td>代码写死分支 vs 拆子会话隔离</td>
+            <td><b>单 Agent 约 <code>4×</code>、多 Agent 约 <code>15×</code> Token</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bridge">
+      <span class="b-tag">往下问</span>
+      <span>名词都对上号了。真动手写代码搭底座的时候，哪五个地方最容易踩坑？</span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">口径出处 · Anthropic《Building Effective AI Agents》&amp;《Multi-agent research system》(4×/15×) · MCP 官方规范 · <b>pi / oh-my-pi</b> 源码</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

@@ -1,0 +1,60 @@
+<section class="slide" data-ch="01 立项与取舍" data-title="项目体量与家底：2.4 万行 Go 仅 1 个依赖，UI 是内核的 2.7 倍">
+  <div class="s-head" style="margin-bottom:9px">
+    <div class="nav-rail"><span class="step on">01 立项与取舍</span><span class="arr">→</span><span class="step">02 内核与防拒答</span><span class="arr">→</span><span class="step">03 逆向工作流</span><span class="arr">→</span><span class="step">04 拆台、审计与收口</span></div>
+    <h1 class="s-title">项目家底：2.4 万行 Go <span class="hl">仅 1 依赖</span>，UI 是内核 <span class="hl-v">2.7×</span></h1>
+  </div>
+
+  <div class="s-body" style="gap:10px">
+    <div class="kpis" style="grid-template-columns:repeat(4,1fr)">
+      <div class="kpi cyan" style="padding:7px 11px"><div class="v">24,229 行</div><div class="d">源码 <code>20,672</code>+测试 <code>3,557</code> / 83文件</div></div>
+      <div class="kpi emerald" style="padding:7px 11px"><div class="v">1 个依赖</div><div class="d"><code>golang.org/x/term</code> · <code>go.sum</code> 4行</div></div>
+      <div class="kpi violet" style="padding:7px 11px"><div class="v">2.7×</div><div class="d"><code>CGO_ENABLED=0</code> 4平台无Win</div></div>
+      <div class="kpi rose" style="padding:7px 11px"><div class="v">17.2%</div><div class="d">测试比 · <code>0 CI / 0 lint</code></div></div>
+    </div>
+
+    <div class="cols c64">
+      <div class="figure" style="padding:10px 14px">
+        <svg viewBox="0 0 680 235" xmlns="http://www.w3.org/2000/svg">
+          <text x="14" y="48" fill="#22d3ee" font-size="12.5" font-weight="700">ui</text>
+          <rect x="122" y="34" width="300" height="18" rx="3" fill="#22d3ee" opacity=".7"/>
+          <text x="432" y="48" fill="#e2e8f0" font-size="12" font-weight="600">5,608（23%）</text>
+
+          <text x="14" y="90" fill="#fbbf24" font-size="12.5" font-weight="700">providers</text>
+          <rect x="122" y="76" width="146" height="18" rx="3" fill="#fbbf24" opacity=".7"/>
+          <text x="278" y="90" fill="#cbd5e1" font-size="12">2,474（clitmux 731）</text>
+
+          <text x="14" y="132" fill="#34d399" font-size="12.5" font-weight="700">core</text>
+          <rect x="122" y="118" width="122" height="18" rx="3" fill="#34d399" opacity=".75"/>
+          <text x="254" y="132" fill="#cbd5e1" font-size="12">2,086（agentloop 640）</text>
+
+          <text x="14" y="174" fill="#fb923c" font-size="12.5" font-weight="700">tools / app</text>
+          <rect x="122" y="160" width="168" height="18" rx="3" fill="#fb923c" opacity=".7"/>
+          <text x="300" y="174" fill="#cbd5e1" font-size="12">24 工具 / 52 命令</text>
+
+          <text x="14" y="216" fill="#ffffff" font-size="12.5" font-weight="700">main.go</text>
+          <rect x="122" y="202" width="8" height="18" rx="2" fill="#ffffff" opacity=".9"/>
+          <text x="140" y="216" fill="#ffffff" font-size="12" font-weight="700">17 行</text>
+        </svg>
+      </div>
+
+      <div class="stack" style="gap:10px">
+        <div class="focus-card cyan" style="flex:1">
+          <div class="fc-title">TS 重写痕迹</div>
+          <div class="fc-desc">初衷是 <code>"scp one file"</code>；<code>demos/README.md</code> 留着 <code>bun src/cli.ts</code>（0 个 <code>.ts</code>），之前写过一版 TS。</div>
+        </div>
+        <div class="focus-card rose" style="flex:1">
+          <div class="fc-title">工程现状短板</div>
+          <div class="fc-desc"><b>5天 24 commit</b>（<code>41.7%</code> 文档含 <code>ARCHITECTURE 1,270行</code>，<code>14</code> 条 <code>03:00</code> rebase）；<code>mcp/types/util</code> <b>0 测试</b>。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge"><span class="b-tag">往下问</span><span>放着 TS 生态不用，我从三家借了什么，又改了哪四处？</span></div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">基线 <b>926e615</b> · <code>golang.org/x/term</code> · <code>cmd/0xaf/main.go</code> · <code>demos/README.md</code> · <code>docs/ARCHITECTURE.md</code> · R01 §1–2 · R06 §3</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

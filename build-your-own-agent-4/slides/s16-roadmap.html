@@ -1,0 +1,35 @@
+<section class="slide" data-ch="04 拆台、审计与收口" data-title="后续计划与分发矛盾：仓库明写的只有一句，其余是我按缺口推的">
+  <div class="s-head" style="margin-bottom:10px">
+    <div class="nav-rail"><span class="step">01 立项与取舍</span><span class="arr">→</span><span class="step">02 内核与防拒答</span><span class="arr">→</span><span class="step">03 逆向工作流</span><span class="arr">→</span><span class="step on rose">04 拆台、审计与收口</span></div>
+    <h1 class="s-title">后续计划与分发矛盾：<span class="hl-e">明写的只有一句</span>，其余是我按缺口推的</h1>
+  </div>
+
+  <div class="s-body" style="gap:11px">
+    <div class="cols">
+      <div class="card emerald" style="padding:14px 16px">
+        <div class="card-head"><span class="card-dot emerald"></span><h3>🟢 A · 仓库明写的计划（仅 1 句 · <code>README:135</code>）</h3></div>
+        <ul style="font-size:11.5px;line-height:1.75">
+          <li><strong>① 接本地开源模型路由</strong>：让敏感样本和分析记录不出本机</li>
+          <li><strong>② 补可复现评测题</strong>：拿来横比不同后端（最后 2 个 commit 也在改这件事）</li>
+        </ul>
+      </div>
+
+      <div class="card rose" style="padding:14px 16px">
+        <div class="card-head"><span class="card-dot rose"></span><h3>🔴 B · 代码缺口推断　<span style="color:#fb7185">「这些不是项目承诺，是我推的」</span></h3></div>
+        <ul style="font-size:11.5px;line-height:1.72">
+          <li><strong>① 最别扭的一处：线性会话得改成能回退的分叉树</strong></li>
+          <li><strong>② 补安全和重试</strong>：加容器沙箱、网络重试、<code>ResolveInside</code> 解 symlink</li>
+          <li><strong>③ 补测试和 CI</strong>：补 <code>mcp/types/util</code> 单测、接 CI、打开默认 <code>disabled</code> 的 MCP 示例</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bridge amber"><span class="b-tag">分发矛盾</span><span>做了展示主页，却没给 Docker/brew、<b>也没发 GitHub Releases 预编译包</b> <span class="badge-b">[B]</span>，只写了 <code>go install</code> —— <b>嘴上说单文件拷裸机即用，却先要人装 Go 编译环境，把 S1 的好处自己砍了一半。</b></span></div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">严格两栏分离 · 基线 <b>926e615</b> · <code>README.md:135</code> · <code>git log</code> 全 24 条 · GitHub Releases 状态标 <b>[B]</b> · R06 §2–§4</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

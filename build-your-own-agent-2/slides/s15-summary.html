@@ -1,0 +1,63 @@
+<section class="slide" data-ch="收尾与下讲" data-title="回头看这四块，以及下一讲为什么要拆 153 万行的 oh-my-pi">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 代码分布</span><span class="arr">→</span>
+      <span class="step">02 主循环与容错</span><span class="arr">→</span>
+      <span class="step">03 会话与上下文</span><span class="arr">→</span>
+      <span class="step">04 工具与外围</span><span class="arr">→</span>
+      <span class="step on rose">收尾</span>
+    </div>
+    <h1 class="s-title">回头看这四块，以及下讲为什么要拆 <span class="hl-r">153 万行</span>的 oh-my-pi</h1>
+  </div>
+
+  <div class="s-body">
+    <div class="cols">
+      <div class="card" style="padding:10px 14px;display:flex;flex-direction:column;justify-content:center">
+        <table class="t">
+          <thead>
+            <tr><th style="width:88px">四块内容</th><th>pi（11.2 万行）的取舍</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="k">01 分布</td><td>内核占 <code>9.2%</code>，八成在 UI 与兼容；线上跑 <code>AgentSession</code></td></tr>
+            <tr><td class="k">02 循环</td><td><code>121+517行</code>管插话与截断，取消报错都存普通消息</td></tr>
+            <tr><td class="k">03 状态</td><td><code>parentId</code> 建树，<code>1,311 tok</code> 开局，切点避开 <code>toolResult</code></td></tr>
+            <tr><td class="k">04 外围</td><td>默认 <code>4</code> 工具，权限靠容器 + <code>34行</code>插件解决</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="stack">
+        <div class="figure" style="flex:none;height:120px;padding:10px 12px">
+          <svg viewBox="0 0 540 98" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="12" width="212" height="74" rx="8" fill="rgba(8,51,68,.48)" stroke="#22d3ee" stroke-width="1.6"/>
+            <text x="114" y="40" fill="#22d3ee" font-size="14" font-weight="700" text-anchor="middle">这一讲 · pi</text>
+            <text x="114" y="64" fill="#e2e8f0" font-size="11.5" text-anchor="middle">11.2万 TS · 0 Rust · 4 工具</text>
+
+            <text x="249" y="54" fill="#fb7185" font-size="17" font-weight="700" text-anchor="middle">——</text>
+
+            <rect x="278" y="12" width="254" height="74" rx="8" fill="rgba(136,19,55,.45)" stroke="#fb7185" stroke-width="1.8"/>
+            <text x="405" y="40" fill="#fb7185" font-size="14" font-weight="700" text-anchor="middle">下一讲 · oh-my-pi</text>
+            <text x="405" y="64" fill="#ffffff" font-size="11.5" font-weight="600" text-anchor="middle">72.4万 TS + 8.3万 Rust = 153万行</text>
+          </svg>
+        </div>
+
+        <div class="focus-card rose" style="flex:1">
+          <div class="fc-num">下一讲看什么</div>
+          <div class="fc-title">深度 Fork 出去后多写的代码在干嘛？</div>
+          <div class="fc-desc">缩微胶片压缩 · 未读禁改 <code>seenLines</code> · 同进程 Rust Shell · <code>309次</code> Stop 事故。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge rose">
+      <span class="b-tag">两讲对照</span>
+      <span><code>pi</code> 探出日常够用的最少代码量 —— <b>下一讲看每步多做半步要花多少代码。</b></span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">本讲基线 <b>earendil-works/pi</b> · commit <b>583f153</b>（v0.83.0）· 下讲样本 <b>oh-my-pi</b></span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

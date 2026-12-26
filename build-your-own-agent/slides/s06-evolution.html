@@ -1,0 +1,80 @@
+<section class="slide" data-ch="02 底座管哪五件事" data-title="四年演进：重心从「调提示词」转到「写运行底座」">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 什么活该用</span><span class="arr">→</span>
+      <span class="step on violet">02 底座管哪五件事</span><span class="arr">→</span>
+      <span class="step">03 两个开源样本</span><span class="arr">→</span>
+      <span class="step">04 模型账本与起步</span>
+    </div>
+    <h1 class="s-title">四年演进：重心从<span class="hl-r">「调提示词」</span>转到<span class="hl-v">「写运行底座」</span></h1>
+  </div>
+
+  <div class="s-body">
+    <div class="figure" style="flex:1">
+      <svg viewBox="0 0 1120 198" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ar-s6" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+          </marker>
+        </defs>
+
+        <path d="M 266 98 L 292 98" stroke="#64748b" stroke-width="1.8" marker-end="url(#ar-s6)"/>
+        <path d="M 548 98 L 574 98" stroke="#64748b" stroke-width="1.8" marker-end="url(#ar-s6)"/>
+        <path d="M 830 98 L 856 98" stroke="#64748b" stroke-width="1.8" marker-end="url(#ar-s6)"/>
+
+        <rect x="12" y="14" width="254" height="168" rx="9" fill="rgba(8,51,68,.38)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="28" y="42" fill="#22d3ee" font-size="12" font-weight="700">2022-10</text>
+        <text x="28" y="72" fill="#fff" font-size="16" font-weight="700">ReAct + ChatGPT</text>
+        <text x="28" y="106" fill="#cbd5e1" font-size="12">推理与行动接成环</text>
+        <text x="28" y="132" fill="#94a3b8" font-size="11">开始分步调外部脚本</text>
+        <text x="28" y="164" fill="#67e8f9" font-size="12" font-weight="700">能分步想了</text>
+
+        <rect x="294" y="14" width="254" height="168" rx="9" fill="rgba(136,19,55,.36)" stroke="#fb7185" stroke-width="1.5"/>
+        <text x="310" y="42" fill="#fb7185" font-size="12" font-weight="700">2023-03</text>
+        <text x="310" y="72" fill="#fff" font-size="16" font-weight="700">AutoGPT 100k★</text>
+        <text x="310" y="106" fill="#cbd5e1" font-size="12">GAIA 真题仅 15%</text>
+        <text x="310" y="132" fill="#fecdd3" font-size="11">只写提示词撑不住</text>
+        <text x="310" y="164" fill="#fda4af" font-size="12" font-weight="700">停不下、记不住</text>
+
+        <rect x="576" y="14" width="254" height="168" rx="9" fill="rgba(251,146,60,.24)" stroke="#fb923c" stroke-width="1.5"/>
+        <text x="592" y="42" fill="#fb923c" font-size="12" font-weight="700">2024-11</text>
+        <text x="592" y="72" fill="#fff" font-size="16" font-weight="700">MCP 协议开源</text>
+        <text x="592" y="106" fill="#cbd5e1" font-size="12">适配从 N×M 变 1×N</text>
+        <text x="592" y="132" fill="#cbd5e1" font-size="11">Anthropic 劝别乱上</text>
+        <text x="592" y="164" fill="#fdba74" font-size="12" font-weight="700">接口先统一</text>
+
+        <rect x="858" y="14" width="250" height="168" rx="9" fill="rgba(120,53,15,.42)" stroke="#fbbf24" stroke-width="2.3"/>
+        <text x="874" y="42" fill="#fbbf24" font-size="12" font-weight="700">2025-09-29 ★</text>
+        <text x="874" y="72" fill="#fff" font-size="16" font-weight="700">底座模块化</text>
+        <text x="874" y="106" fill="#fde68a" font-size="12">上下文工程+SDK</text>
+        <text x="874" y="132" fill="#cbd5e1" font-size="11">检查点回退+Skills</text>
+        <text x="874" y="164" fill="#fcd34d" font-size="12" font-weight="700">底座单独成产品</text>
+      </svg>
+    </div>
+
+    <div class="cards c2" style="flex:none">
+      <div class="focus-card rose">
+        <div class="fc-num">92% vs 15%</div>
+        <div class="fc-title">2023-11 GAIA 多步真题实测</div>
+        <div class="fc-desc">普通人拿 <strong>92%</strong>，当年最强模型加插件只有 <strong>15%</strong>。光改几句提示词救不了场，差在整套运行控制。</div>
+      </div>
+
+      <div class="focus-card violet">
+        <div class="fc-num">+5.39 ~ +20.90 分</div>
+        <div class="fc-title">Terminal-Bench 22 个模型换底座对比</div>
+        <div class="fc-desc">同模型换底座最高差 <strong>20.9 分</strong>。模型虽占大头（<strong>70.7pp</strong>），但模型大家都靠租，只有底座归你管（注：<code>2025-10-30</code> CC 删 <code>output styles</code>，模型变强处外壳也要主动让位）。</div>
+      </div>
+    </div>
+
+    <div class="bridge">
+      <span class="b-tag">往下拆</span>
+      <span>既然运行底座决定了模型能发挥几成，它拆开到底有哪几层零件？</span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">出处 · ReAct (arXiv:2210.03629) · AutoGPT commit b099adc · GAIA (arXiv:2311.12983) · anthropic.com/engineering · CC 2.0.30 CHANGELOG · tbench.ai</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

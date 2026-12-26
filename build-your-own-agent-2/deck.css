@@ -242,7 +242,7 @@ table.t td .tag.orange { color: var(--orange);  border-color: rgba(251,146,60,.4
 
 /* ---------- 页脚 ---------- */
 .s-foot {
-  position: absolute; left: 60px; right: 60px; bottom: 18px;
+  position: absolute; left: 60px; right: 172px; bottom: 18px;
   display: flex; align-items: center; gap: 12px;
   font-size: 9.5px; color: var(--faint);
   border-top: 1px solid rgba(30,41,59,.7); padding-top: 9px;
@@ -250,7 +250,7 @@ table.t td .tag.orange { color: var(--orange);  border-color: rgba(251,146,60,.4
 .s-foot .src { color: var(--faint); }
 .s-foot .src b { color: var(--dim); font-weight: 500; }
 .s-foot .spacer { flex: 1; }
-.s-foot .pg { color: var(--dim); letter-spacing: .1em; }
+.s-foot .pg { color: var(--dim); letter-spacing: .1em; flex: none; }
 
 /* ---------- 封面 ---------- */
 .cover-inner { position: relative; z-index: 1; }
@@ -351,6 +351,7 @@ table.t td .tag.orange { color: var(--orange);  border-color: rgba(251,146,60,.4
     animation: none;
   }
   #hud, #progress, #overview { display: none !important; }
+  .s-foot { right: 60px; }
 }
 
 /* ---------- 目录页 ---------- */
@@ -378,3 +379,213 @@ table.t td .tag.orange { color: var(--orange);  border-color: rgba(251,146,60,.4
 table.t.micro th { padding: 3px 8px; font-size: 9.5px; }
 table.t.micro td { padding: 3px 8px; font-size: 10.2px; line-height: 1.45; }
 table.t.micro .note { display: block; margin-top: 0; font-size: 8.6px; color: #7e8ea6; line-height: 1.4; }
+
+/* 行内代码与结构化辅助容器（减少把 SVG 当纯文本框用） */
+.card code, table.t code, ul.points code, .takeaway code, .toc code,
+.cover-sub code, .cover-meta code, .kpi code, .s-foot code, .chk-list code,
+.focus-card code, .bridge code, .outline-stage code {
+  font-family: inherit; color: var(--amber); background: rgba(15,23,42,.75);
+  border: 1px solid rgba(251,191,36,.22); border-radius: 4px; padding: 0 5px; font-size: .93em;
+}
+.focus-card strong, .focus-card b, .bridge strong, .bridge b { color: var(--fg); font-weight: 600; }
+.stack { display: flex; flex-direction: column; gap: 11px; min-height: 0; min-width: 0; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 12px; flex: none; }
+.kpi {
+  background: rgba(15,23,42,.55); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 14px; display: flex; flex-direction: column; gap: 3px;
+}
+.kpi.cyan    { border-color: rgba(34,211,238,.38);  background: var(--cyan-fill); }
+.kpi.emerald { border-color: rgba(52,211,153,.38);  background: var(--emerald-fill); }
+.kpi.violet  { border-color: rgba(167,139,250,.38); background: var(--violet-fill); }
+.kpi.amber   { border-color: rgba(251,191,36,.38);  background: var(--amber-fill); }
+.kpi.rose    { border-color: rgba(251,113,133,.38); background: var(--rose-fill); }
+.kpi .v { font-size: 22px; font-weight: 700; letter-spacing: -.02em; color: var(--fg); line-height: 1.15; }
+.kpi.cyan .v{color:var(--cyan)} .kpi.emerald .v{color:var(--emerald)}
+.kpi.violet .v{color:var(--violet)} .kpi.amber .v{color:var(--amber)} .kpi.rose .v{color:var(--rose)}
+.kpi .l { font-size: 11px; font-weight: 600; color: #e2e8f0; }
+.kpi .d { font-size: 9.5px; color: var(--muted); line-height: 1.5; }
+
+/* 代码块、[A]/[B] 取证徽章、内联比例条与对比清单 */
+pre.codebox, .codebox {
+  font-family: inherit;
+  background: rgba(2, 6, 23, .78);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 10.8px;
+  line-height: 1.55;
+  color: #e2e8f0;
+  white-space: pre-wrap;
+  overflow: hidden;
+}
+.codebox .cm { color: var(--dim); }
+.codebox .kw { color: var(--cyan); }
+.codebox .ok { color: var(--emerald); font-weight: 600; }
+.codebox .er { color: var(--rose); font-weight: 600; }
+
+.badge-b {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--amber);
+  background: rgba(120, 53, 15, .48);
+  border: 1px solid rgba(251, 191, 36, .48);
+  vertical-align: baseline;
+}
+.badge-a {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--emerald);
+  background: rgba(6, 78, 59, .45);
+  border: 1px solid rgba(52, 211, 153, .42);
+  vertical-align: baseline;
+}
+
+.takeaway.amber {
+  border-color: rgba(251, 191, 36, .38);
+  background: rgba(120, 53, 15, .24);
+  color: #fef3c7;
+}
+.takeaway.amber b { color: var(--amber); }
+
+.bar-wrap { display: flex; align-items: center; gap: 8px; }
+.bar-track {
+  flex: 1; height: 9px; background: rgba(2, 6, 23, .7);
+  border: 1px solid rgba(51, 65, 85, .6); border-radius: 3px; overflow: hidden;
+}
+.bar-fill { height: 100%; border-radius: 2px; background: var(--slate); }
+.bar-fill.violet  { background: var(--violet); }
+.bar-fill.emerald { background: var(--emerald); }
+.bar-fill.cyan    { background: var(--cyan); }
+.bar-fill.amber   { background: var(--amber); }
+.bar-fill.rose    { background: var(--rose); }
+.bar-fill.orange  { background: var(--orange); }
+
+table.t tr.row-hl-rose td { background: rgba(136, 19, 55, .28); color: #ffe4e6; }
+table.t tr.row-hl-emerald td { background: rgba(6, 78, 59, .26); color: #d1fae5; }
+table.t tr.row-hl-violet td { background: rgba(76, 29, 149, .24); color: #ede9fe; }
+
+.chk-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.chk-list li {
+  font-size: 11px; line-height: 1.52; color: var(--muted);
+  padding: 6px 10px; border-radius: 7px;
+  background: rgba(2, 6, 23, .45); border: 1px solid rgba(30, 41, 59, .75);
+}
+.chk-list li strong { color: var(--fg); font-weight: 600; }
+.chk-list li .meta { color: var(--dim); font-size: 9.8px; margin-left: 4px; }
+
+/* ==========================================================================
+   V2 极简结构化组件：3-5 段大纲流 · 顶部章节面包屑 · 大字指标卡 · 章间承接条
+   ========================================================================== */
+
+/* 顶部章节定位面包屑（让观众随时知道处在 4 大结构的哪一环） */
+.nav-rail {
+  display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px;
+  font-size: 10px; letter-spacing: .06em; color: var(--faint);
+}
+.nav-rail .step {
+  padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(30,41,59,.9);
+  background: rgba(15,23,42,.55); color: var(--dim);
+}
+.nav-rail .step.on {
+  color: var(--bg); background: var(--cyan); border-color: var(--cyan); font-weight: 700;
+}
+.nav-rail .step.on.emerald { background: var(--emerald); border-color: var(--emerald); }
+.nav-rail .step.on.violet  { background: var(--violet);  border-color: var(--violet); }
+.nav-rail .step.on.amber   { background: var(--amber);   border-color: var(--amber); }
+.nav-rail .step.on.rose    { background: var(--rose);    border-color: var(--rose); }
+.nav-rail .arr { color: var(--faint); font-size: 10px; }
+
+/* 开篇大纲横向递进流（3-5 个大结构，箭头串联因果） */
+.outline-flow {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 14px; flex: 1; min-height: 0; align-items: stretch;
+}
+.outline-stage {
+  position: relative;
+  background: rgba(15,23,42,.62); border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 10px;
+}
+.outline-stage.cyan    { border-top: 3px solid var(--cyan); }
+.outline-stage.emerald { border-top: 3px solid var(--emerald); }
+.outline-stage.violet  { border-top: 3px solid var(--violet); }
+.outline-stage.amber   { border-top: 3px solid var(--amber); }
+.outline-stage.rose    { border-top: 3px solid var(--rose); }
+.outline-stage .st-no {
+  font-size: 10px; letter-spacing: .12em; color: var(--dim); text-transform: uppercase;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.outline-stage .st-title { font-size: 17px; font-weight: 700; color: var(--fg); line-height: 1.3; }
+.outline-stage .st-thesis {
+  font-size: 11.5px; color: #e2e8f0; line-height: 1.55;
+  padding: 7px 10px; border-radius: 7px; background: rgba(2,6,23,.55);
+  border-left: 2px solid var(--cyan);
+}
+.outline-stage.emerald .st-thesis { border-color: var(--emerald); }
+.outline-stage.violet  .st-thesis { border-color: var(--violet); }
+.outline-stage.amber   .st-thesis { border-color: var(--amber); }
+.outline-stage.rose    .st-thesis { border-color: var(--rose); }
+.outline-stage ul {
+  list-style: none; display: flex; flex-direction: column; gap: 6px;
+  font-size: 11px; color: var(--muted); line-height: 1.5;
+}
+.outline-stage ul li { padding-left: 13px; position: relative; }
+.outline-stage ul li::before { content: '▸'; position: absolute; left: 0; color: var(--dim); }
+.outline-stage ul b { color: var(--fg); }
+.outline-stage .st-link {
+  margin-top: auto; padding-top: 8px; border-top: 1px dashed rgba(51,65,85,.7);
+  font-size: 10.5px; color: var(--cyan); line-height: 1.45;
+}
+.outline-stage.emerald .st-link { color: var(--emerald); }
+.outline-stage.violet  .st-link { color: var(--violet); }
+.outline-stage.amber   .st-link { color: var(--amber); }
+.outline-stage.rose    .st-link { color: var(--rose); }
+
+/* 章末/页底因果承接条：明确写出「本章结论 → 引出下一章什么问题」 */
+.bridge {
+  margin-top: auto; flex: none;
+  display: flex; align-items: center; gap: 12px;
+  border: 1px solid rgba(34,211,238,.32);
+  background: linear-gradient(90deg, rgba(8,51,68,.38), rgba(15,23,42,.65));
+  border-radius: 10px; padding: 9px 15px;
+  font-size: 12px; color: #e2e8f0; line-height: 1.55;
+}
+.bridge .b-tag {
+  flex: none; font-size: 10px; font-weight: 700; letter-spacing: .08em;
+  padding: 2px 8px; border-radius: 5px;
+  background: rgba(34,211,238,.18); color: var(--cyan); border: 1px solid rgba(34,211,238,.4);
+}
+.bridge.emerald { border-color: rgba(52,211,153,.32); background: linear-gradient(90deg, rgba(6,78,59,.36), rgba(15,23,42,.65)); }
+.bridge.emerald .b-tag { background: rgba(52,211,153,.18); color: var(--emerald); border-color: rgba(52,211,153,.4); }
+.bridge.violet  { border-color: rgba(167,139,250,.32); background: linear-gradient(90deg, rgba(76,29,149,.36), rgba(15,23,42,.65)); }
+.bridge.violet .b-tag  { background: rgba(167,139,250,.18); color: var(--violet); border-color: rgba(167,139,250,.4); }
+.bridge.amber   { border-color: rgba(251,191,36,.32); background: linear-gradient(90deg, rgba(120,53,15,.36), rgba(15,23,42,.65)); }
+.bridge.amber .b-tag   { background: rgba(251,191,36,.18); color: var(--amber); border-color: rgba(251,191,36,.4); }
+.bridge.rose    { border-color: rgba(251,113,133,.32); background: linear-gradient(90deg, rgba(136,19,55,.36), rgba(15,23,42,.65)); }
+.bridge.rose .b-tag    { background: rgba(251,113,133,.18); color: var(--rose); border-color: rgba(251,113,133,.4); }
+
+/* 极简重点卡（每卡一个大数字 + 一句短结论 + 一行证据） */
+.focus-card {
+  background: rgba(15,23,42,.55); border: 1px solid var(--line); border-radius: 10px;
+  padding: 13px 15px; display: flex; flex-direction: column; gap: 6px;
+}
+.focus-card.cyan    { border-left: 3px solid var(--cyan); }
+.focus-card.emerald { border-left: 3px solid var(--emerald); }
+.focus-card.violet  { border-left: 3px solid var(--violet); }
+.focus-card.amber   { border-left: 3px solid var(--amber); }
+.focus-card.rose    { border-left: 3px solid var(--rose); }
+.focus-card .fc-num { font-size: 24px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
+.focus-card.cyan .fc-num{color:var(--cyan)} .focus-card.emerald .fc-num{color:var(--emerald)}
+.focus-card.violet .fc-num{color:var(--violet)} .focus-card.amber .fc-num{color:var(--amber)} .focus-card.rose .fc-num{color:var(--rose)}
+.focus-card .fc-title { font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.35; }
+.focus-card .fc-desc  { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+
+
+

@@ -1,0 +1,81 @@
+<section class="slide" data-ch="04 工具与外围" data-title="外围两个大包：2.1 万行抹平 38 家模型差异，1.4 万行自己画终端">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 代码分布</span><span class="arr">→</span>
+      <span class="step">02 主循环与容错</span><span class="arr">→</span>
+      <span class="step">03 会话与上下文</span><span class="arr">→</span>
+      <span class="step on amber">04 工具与外围</span>
+    </div>
+    <h1 class="s-title">外围两个大包：<span class="hl-a">2.1 万行</span>接 38 家模型，<span class="hl">1.4 万行</span>自己画终端</h1>
+  </div>
+
+  <div class="s-body">
+    <div class="cols">
+      <div class="stack">
+        <div class="figure" style="flex:none;height:104px;padding:8px 12px">
+          <svg viewBox="0 0 540 86" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="12" width="154" height="62" rx="6" fill="rgba(120,53,15,.4)" stroke="#fbbf24" stroke-width="1.4"/>
+            <text x="85" y="38" fill="#fbbf24" font-size="12.5" font-weight="700" text-anchor="middle">38 家厂商</text>
+            <text x="85" y="58" fill="#cbd5e1" font-size="11" text-anchor="middle">37 个 8 行薄壳</text>
+            <text x="175" y="48" fill="#fbbf24" font-size="14" font-weight="700" text-anchor="middle">→</text>
+            <rect x="188" y="12" width="174" height="62" rx="6" fill="rgba(251,146,60,.3)" stroke="#fb923c" stroke-width="1.4"/>
+            <text x="275" y="38" fill="#fb923c" font-size="12.5" font-weight="700" text-anchor="middle">10 种协议</text>
+            <text x="275" y="58" fill="#cbd5e1" font-size="11" text-anchor="middle">5 SDK + 2 手写流</text>
+            <text x="375" y="48" fill="#fbbf24" font-size="14" font-weight="700" text-anchor="middle">→</text>
+            <rect x="388" y="12" width="144" height="62" rx="6" fill="rgba(6,78,59,.48)" stroke="#34d399" stroke-width="1.6"/>
+            <text x="460" y="38" fill="#34d399" font-size="12.5" font-weight="700" text-anchor="middle">795 行统一类型</text>
+            <text x="460" y="58" fill="#e2e8f0" font-size="11" text-anchor="middle">上层无分支</text>
+          </svg>
+        </div>
+
+        <div class="card amber" style="flex:1">
+          <div class="card-head"><span class="card-dot amber"></span><h3><code>packages/ai</code> · 21,429 行</h3></div>
+          <ul>
+            <li>换模型时把旧思考块转纯文本防报 400</li>
+            <li><code>20行</code>计费避开阶梯价与思考 Token 重复累加</li>
+            <li>注释记了各家静默超窗行为表</li>
+            <li>底层状态码抖动 + 上层 <code>40白−8欠费黑</code>两层重试</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="figure" style="flex:none;height:104px;padding:8px 12px">
+          <svg viewBox="0 0 540 86" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="12" width="152" height="62" rx="6" fill="rgba(8,51,68,.45)" stroke="#22d3ee" stroke-width="1.4"/>
+            <text x="84" y="38" fill="#22d3ee" font-size="12" font-weight="700" text-anchor="middle">整树重算 → 行diff</text>
+            <text x="84" y="58" fill="#cbd5e1" font-size="11" text-anchor="middle">不用 React · 2 依赖</text>
+            <text x="172" y="48" fill="#22d3ee" font-size="14" font-weight="700" text-anchor="middle">→</text>
+            <rect x="184" y="12" width="154" height="62" rx="6" fill="rgba(6,78,59,.42)" stroke="#34d399" stroke-width="1.4"/>
+            <text x="261" y="38" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">62.5fps 同步输出</text>
+            <text x="261" y="58" fill="#cbd5e1" font-size="11" text-anchor="middle">14,839 行终端单测</text>
+            <text x="350" y="48" fill="#fb7185" font-size="14" font-weight="700" text-anchor="middle">→</text>
+            <rect x="362" y="12" width="170" height="62" rx="6" fill="rgba(136,19,55,.45)" stroke="#fb7185" stroke-width="1.6"/>
+            <text x="447" y="38" fill="#fb7185" font-size="12" font-weight="700" text-anchor="middle">单行超宽直接退出</text>
+            <text x="447" y="58" fill="#ffffff" font-size="11" text-anchor="middle">不让折行搞乱行号</text>
+          </svg>
+        </div>
+
+        <div class="card cyan" style="flex:1">
+          <div class="card-head"><span class="card-dot cyan"></span><h3><code>packages/tui</code> · 14,184 行</h3></div>
+          <ul>
+            <li>八成代码兼容 <code>15类</code>终端问题，超 <code>10行/1000字</code>粘贴折叠</li>
+            <li><code>79</code> 快捷键（<code>18</code> 保留）；单测断言局部重绘全屏次数 <code>= 0</code></li>
+            <li><b>自写够用版约 <code>2,600 行</code></b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge">
+      <span class="b-tag">往下看</span>
+      <span>运行时代码看完了 —— <b>仓库里还有 12 条测试和发版做法可以直接搬走。</b></span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src"><b>ai/src/types.ts (795行)</b> · <b>models.ts:639</b> · <b>retry.ts:101/195/222</b> · <b>tui-main-screen.ts:163/413</b> · <b>583f153</b> · <b>research/P08–P09</b></span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

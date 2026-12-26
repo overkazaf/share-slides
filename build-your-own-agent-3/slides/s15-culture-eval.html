@@ -1,0 +1,72 @@
+<section class="slide" data-ch="04 规则、评测与取舍" data-title="文档与量化习惯：122 篇塞进二进制，自建评测集抓出真短板">
+  <div class="s-head">
+    <div class="nav-rail">
+      <span class="step">01 规模与自举</span><span class="arr">→</span>
+      <span class="step">02 内核与容错</span><span class="arr">→</span>
+      <span class="step">03 Rust 同进程账单</span><span class="arr">→</span>
+      <span class="step on emerald">04 规则、评测与取舍</span>
+    </div>
+    <h1 class="s-title">文档与量化习惯：<span class="hl-e">122 篇嵌二进制</span>，自建评测集抓出真短板</h1>
+  </div>
+
+  <div class="s-body">
+    <div class="cols c46">
+      <div class="stack">
+        <div class="focus-card cyan" style="flex:1">
+          <div class="fc-title">① 人机共读唯一 docs/</div>
+          <div class="fc-desc"><code>122 篇</code>压成两行 <code>PI_DOCS_EMBED</code> 嵌二进制，<code>omp://</code> 懒解压，<code>282 行 AGENTS.md</code> 做目录。</div>
+        </div>
+        <div class="focus-card amber" style="flex:1">
+          <div class="fc-title">② 禁令挂事故单号 + 守门测试</div>
+          <div class="fc-desc"><code>#1011/#1150</code> 配 <code>--smoke-test</code>；测试明确 <code>Never source-grep</code>。</div>
+        </div>
+        <div class="focus-card emerald" style="flex:1">
+          <div class="fc-title">③ 魔数旁写清二分实验</div>
+          <div class="fc-desc">256MB 堆 <code>10</code> 文件 <code>50%</code> 崩，<code>5</code> 文件 <code>0/20</code> 崩 → <code>chunkSize=5</code>。</div>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="card-head">
+            <span class="card-dot emerald"></span>
+            <h3>4,645 行 AST 造四档题</h3>
+            <span class="card-num"><span class="badge-b">[B] 快照未标样本量非实跑</span></span>
+          </div>
+          <table class="t compact">
+            <thead>
+              <tr><th>模型</th><th>总分</th><th>单次</th><th>空跑</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-hl-emerald"><td class="k">haiku-4.5</td><td><span class="tag emerald">90%</span></td><td>88.5%</td><td>0</td></tr>
+              <tr><td>kimi-k2.5</td><td>85%</td><td>74.1%</td><td>1</td></tr>
+              <tr><td>gemini-3-flash</td><td>80%</td><td>74.1%</td><td>1</td></tr>
+              <tr><td>minimax-m2.5</td><td>75%</td><td>88.2%</td><td>0</td></tr>
+              <tr><td>glm-4.7</td><td>65%</td><td>79.2%</td><td>3</td></tr>
+              <tr class="row-hl-rose">
+                <td class="k">deepseek-v3.2</td>
+                <td><span class="tag rose">55%</span></td>
+                <td><span class="tag cyan">100%</span></td>
+                <td class="k">9</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin-top:10px;font-size:11.5px;color:#e2e8f0">
+            单次 <code>100%</code> 全对但总分 <code>55%</code>：问题出在<strong>「找不准改哪」而非补丁语法</strong>。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bridge">
+      <span class="b-tag">往下问</span>
+      <span>看完了亮点和代价，回到自己的项目，哪五条立刻能用、哪六条别碰？</span>
+    </div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src"><b>docs-index.ts:1-13 · compile-binary.ts:42 · AGENTS.md:35,239 · scripts/ci-test-ts.ts:69-74 · typescript-edit-benchmark/all_models_results.json</b></span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>

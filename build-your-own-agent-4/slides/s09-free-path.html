@@ -1,0 +1,37 @@
+<section class="slide" data-ch="03 逆向工作流" data-title="头 20 分钟不用大模型：52 个命令里约 49 个零 Token">
+  <div class="s-head" style="margin-bottom:9px">
+    <div class="nav-rail"><span class="step">01 立项与取舍</span><span class="arr">→</span><span class="step">02 内核与防拒答</span><span class="arr">→</span><span class="step on violet">03 逆向工作流</span><span class="arr">→</span><span class="step">04 拆台、审计与收口</span></div>
+    <h1 class="s-title">头 20 分钟不用大模型：<span class="hl-a">52 个命令里约 49 个零 Token</span></h1>
+  </div>
+
+  <div class="s-body" style="gap:9px">
+    <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+      <div class="kpi amber" style="padding:6px 12px"><div class="v">~49 / 52</div><div class="d"><code>54行</code>单表驱动 UI</div></div>
+      <div class="kpi cyan" style="padding:6px 12px"><div class="v">16 → 11</div><div class="d">help 标 16 direct，真走 <code>runDirectTool</code> <b>11条</b></div></div>
+      <div class="kpi violet" style="padding:6px 12px"><div class="v">20 工具族</div><div class="d"><code>reverse_toolkit</code> 白名单</div></div>
+    </div>
+
+    <div class="cols c64">
+      <div class="cards c2" style="gap:9px">
+        <div class="card orange" style="padding:8px 11px"><div class="card-head" style="margin-bottom:2px"><span class="card-dot orange"></span><h3><code>/decode</code></h3></div><p style="font-size:10.7px;line-height:1.5">8模式5项打分 + <code>256</code> 单字节XOR穷举。</p></div>
+        <div class="card violet" style="padding:8px 11px"><div class="card-head" style="margin-bottom:2px"><span class="card-dot violet"></span><h3><code>/carve</code></h3></div><p style="font-size:10.7px;line-height:1.5"><strong>13种文件魔数</strong>定位切片。</p></div>
+        <div class="card emerald" style="padding:8px 11px"><div class="card-head" style="margin-bottom:2px"><span class="card-dot emerald"></span><h3><code>/apk</code></h3></div><p style="font-size:10.7px;line-height:1.5">离线识 <strong>7类壳 + 8类框架</strong>。</p></div>
+        <div class="card amber" style="padding:8px 11px"><div class="card-head" style="margin-bottom:2px"><span class="card-dot amber"></span><h3><code>/mitigations</code></h3></div><p style="font-size:10.3px;line-height:1.46">不靠 checksec 查保护+17危险符号；<em>"Treat unknown as a prompt for deeper tool-specific analysis, not as absence."</em></p></div>
+      </div>
+
+      <div class="focus-card rose" style="justify-content:center">
+        <div class="fc-num">5 模板 + 1 漏网</div>
+        <div class="fc-title">代价与漏洞</div>
+        <div class="fc-desc"><code>angr/unicorn/unidbg/burp/mitmproxy</code> <b>5 个只吐脚本模板不起进程</b>；唯一真起进程的 <b><code>frida</code></b> 漏填了 <code>Concerns</code>，禁网时照样跑。</div>
+      </div>
+    </div>
+
+    <div class="bridge"><span class="b-tag">往下问</span><span>静态分诊完还得请模型出手，怎么喂 397KB 逆向笔记才不爆窗、不瞎编出处？</span></div>
+  </div>
+
+  <div class="s-foot">
+    <span class="src">基线 <b>926e615</b> · <code>internal/ui/help.go:23-88</code> · <code>internal/tools/{decode.go:264-306,binary.go,retool.go:164,838}</code> · R03 §1 §3 · R06 §1</span>
+    <span class="spacer"></span>
+    <span class="pg"></span>
+  </div>
+</section>
